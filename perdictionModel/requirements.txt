@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+tensorflow
+numpy
+scipy
+wfdb
+shap
+neurokit2
+matplotlib

@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   AI-ECG PROFESSIONAL DESIGN SYSTEM
+   Premium clinical-grade UI tokens and utilities
+═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── Color palette ── */
+  --c-bg:          #0d1117;
+  --c-surface:     #161b22;
+  --c-surface2:    #1c2333;
+  --c-border:      #21262d;
+  --c-border2:     #30363d;
+  --c-text:        #e6edf3;
+  --c-text2:       #8b949e;
+  --c-text3:       #484f58;
+  --c-accent:      #2f81f7;
+  --c-accent2:     #1f6feb;
+  --c-success:     #3fb950;
+  --c-danger:      #f85149;
+  --c-warn:        #e3b341;
+  --c-purple:      #a371f7;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-border2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-text3); }
+
+/* Mono font for values */
+.font-mono { font-family: 'JetBrains Mono', monospace !important; }
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(22, 27, 34, 0.85);
+  border: 1px solid var(--c-border);
+  backdrop-filter: blur(12px);
+}
+
+/* Animated ECG line */
+@keyframes ecg-scan {
+  0%   { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-up { animation: fadeUp 0.4s ease both; }
+.animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, var(--c-surface) 25%, var(--c-surface2) 50%, var(--c-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* Glow effects */
+.glow-accent { box-shadow: 0 0 20px rgba(47, 129, 247, 0.2); }
+.glow-success { box-shadow: 0 0 20px rgba(63, 185, 80, 0.15); }
+.glow-danger  { box-shadow: 0 0 20px rgba(248, 81, 73, 0.15); }
+
+/* Stat card hover */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+}
