@@ -35,27 +35,25 @@ const METRICS = [
 ];
 
 const ECGMeasurements = () => (
-  <div>
-    <div className="flex items-center gap-2 mb-3">
-      <Activity size={13} style={{ color: '#8b949e' }} />
-      <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#8b949e' }}>
+  <div className="rounded-2xl overflow-hidden" style={{ background: '#f9fbfd', border: '1px solid #dfeaf1', boxShadow: '0 10px 24px rgba(18, 42, 60, 0.05)' }}>
+    <div className="flex items-center gap-2 px-3 py-3" style={{ borderBottom: '1px solid #dfeaf1', background: '#ffffff' }}>
+      <Activity size={13} style={{ color: '#49657a' }} />
+      <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#49657a' }}>
         ECG Measurements
       </span>
     </div>
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div className="grid grid-cols-1 gap-0">
       {METRICS.map(({ icon: Icon, label, value, unit, accent, bg, border, normal }) => (
         <div key={label}
-          className="stat-card rounded-xl p-4 flex flex-col items-center justify-center text-center"
-          style={{ background: bg, border: `1px solid ${border}` }}>
-          <div className="flex items-center gap-1 mb-2">
+          className="stat-card flex items-center justify-between px-3 py-2"
+          style={{ background: '#ffffff', borderBottom: '1px solid #e5edf3' }}>
+          <div className="flex items-center gap-1 min-w-0">
             <Icon size={11} style={{ color: accent }} />
-            <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: accent }}>
+            <span className="text-[10px] font-semibold truncate" style={{ color: '#49657a' }}>
               {label}
             </span>
           </div>
-          <div className="text-2xl font-black font-mono" style={{ color: '#e6edf3' }}>{value}</div>
-          <div className="text-[10px] font-bold mt-0.5" style={{ color: accent }}>{unit}</div>
-          <div className="text-[9px] mt-1.5" style={{ color: '#484f58' }}>Normal: {normal}</div>
+          <div className="text-xs font-black font-mono" style={{ color: '#17354b' }}>{value} <span className="text-[9px]" style={{ color: accent }}>{unit}</span></div>
         </div>
       ))}
     </div>

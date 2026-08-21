@@ -45,28 +45,58 @@ const BottomBar = ({ patient, ecgRecord, prediction }) => {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row gap-3 items-center">
-      {/* Disclaimer */}
-      <div className="flex-1 w-full flex items-start gap-3 px-4 py-3 rounded-xl"
-        style={{ background: 'rgba(47,129,247,0.06)', border: '1px solid rgba(47,129,247,0.15)' }}>
-        <Shield size={15} style={{ color: '#2f81f7', flexShrink: 0, marginTop: 1 }} />
-        <p className="text-xs leading-relaxed" style={{ color: '#8b949e' }}>
-          <span className="font-bold" style={{ color: '#2f81f7' }}>Research Use Only.</span>{' '}
-          This AI analysis is for research and educational purposes only and should not replace professional medical diagnosis.
-        </p>
+    <div className="flex items-center gap-3 rounded-2xl px-4 py-3"
+      style={{ background: 'linear-gradient(180deg, #ffffff 0%, #eef7fb 100%)', border: '1px solid #dfeaf1', boxShadow: '0 10px 24px rgba(30, 72, 95, 0.04)' }}>
+      <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center"
+          style={{ background: 'linear-gradient(135deg, #0ca0c8, #2d8df7)', boxShadow: '0 12px 22px rgba(45, 141, 247, 0.20)' }}>
+          <Shield size={18} style={{ color: '#fff' }} />
+        </div>
+        <div className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-4 gap-3 items-center text-xs">
+          <div>
+            <p className="text-[10px] uppercase tracking-wider font-bold" style={{ color: '#5b7282' }}>Analysis Summary</p>
+            <p className="text-sm font-bold mt-1" style={{ color: '#17354b' }}>ECG processed successfully</p>
+          </div>
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: '#eef5f9', color: '#0c7da3' }}>
+              <Info size={14} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider" style={{ color: '#5b7282' }}>Patient</p>
+              <p className="font-semibold truncate" style={{ color: '#17354b' }}>{patient?.name || '—'}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: '#fff0f0', color: '#e35a5a' }}>
+              <Shield size={14} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider" style={{ color: '#5b7282' }}>Result</p>
+              <p className="font-semibold truncate" style={{ color: '#e35a5a' }}>{prediction?.disease || 'Awaiting'}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: '#ebf9f5', color: '#1db47a' }}>
+              <Download size={14} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider" style={{ color: '#5b7282' }}>Time</p>
+              <p className="font-semibold truncate" style={{ color: '#17354b' }}>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Download */}
       <button id="download-report-btn" onClick={handleDownload}
-        className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all"
+        className="shrink-0 flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all"
         style={{
-          background: 'linear-gradient(135deg, #1f6feb, #2f81f7)',
+          background: 'linear-gradient(135deg, #0c7da3, #17a2b8)',
           color: '#fff',
-          boxShadow: '0 0 20px rgba(47,129,247,0.25)',
-          border: '1px solid rgba(47,129,247,0.4)',
+          boxShadow: '0 12px 26px rgba(12,125,163,0.22)',
+          border: '1px solid rgba(12,125,163,0.25)',
         }}
-        onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 28px rgba(47,129,247,0.4)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-        onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(47,129,247,0.25)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+        onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 16px 30px rgba(12,125,163,0.3)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+        onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 12px 26px rgba(12,125,163,0.22)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
         <Download size={16} />
         Download Report
       </button>

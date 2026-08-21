@@ -12,19 +12,19 @@ const TabBtn = ({ active, onClick, children }) => (
   <button onClick={onClick}
     className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
     style={{
-      background: active ? '#1c2333' : 'transparent',
-      color:      active ? '#e6edf3' : '#484f58',
-      border:     `1px solid ${active ? '#30363d' : 'transparent'}`,
+      background: active ? '#edf5f8' : 'transparent',
+      color:      active ? '#17354b' : '#5b7282',
+      border:     `1px solid ${active ? '#dfeaf1' : 'transparent'}`,
     }}>
     {children}
   </button>
 );
 
 const StatRow = ({ label, value, good }) => (
-  <div className="flex items-center justify-between py-1.5" style={{ borderBottom: '1px solid #21262d' }}>
-    <span className="text-xs" style={{ color: '#8b949e' }}>{label}</span>
+  <div className="flex items-center justify-between py-1.5" style={{ borderBottom: '1px solid #eaf1f5' }}>
+    <span className="text-xs" style={{ color: '#49657a' }}>{label}</span>
     <span className="text-xs font-semibold"
-      style={{ color: value === '—' ? '#30363d' : good ? '#3fb950' : '#f85149' }}>
+      style={{ color: value === '—' ? '#5b7282' : good ? '#1db47a' : '#e25c5c' }}>
       {value}
     </span>
   </div>
@@ -34,14 +34,14 @@ const Bar = ({ label, value, color, isTop }) => (
   <div>
     <div className="flex items-center justify-between mb-1">
       <span className="text-xs truncate max-w-[180px]"
-        style={{ color: isTop ? '#e6edf3' : '#8b949e', fontWeight: isTop ? 700 : 400 }}>
+        style={{ color: isTop ? '#17354b' : '#49657a', fontWeight: isTop ? 700 : 400 }}>
         {isTop && <span style={{ color }}>▸ </span>}{label}
       </span>
-      <span className="text-xs font-bold font-mono ml-2 shrink-0" style={{ color: isTop ? '#e6edf3' : '#484f58' }}>
+      <span className="text-xs font-bold font-mono ml-2 shrink-0" style={{ color: isTop ? '#17354b' : '#5b7282' }}>
         {value}%
       </span>
     </div>
-    <div className="h-1 rounded-full overflow-hidden" style={{ background: '#21262d' }}>
+    <div className="h-1 rounded-full overflow-hidden" style={{ background: '#eaf1f5' }}>
       <div className="h-full rounded-full transition-all duration-700"
         style={{ width: `${Math.max(value, 0.2)}%`, background: color }} />
     </div>
@@ -50,7 +50,7 @@ const Bar = ({ label, value, color, isTop }) => (
 
 const PEAK_COLORS = ['#f85149', '#e3b341', '#a371f7', '#2f81f7'];
 
-/* ══════════════════════════════════════════════════════════════════ */
+
 const ExplainableAI = ({ prediction, explainability }) => {
   const [tab, setTab] = useState('heatmap');
 
@@ -103,27 +103,27 @@ const ExplainableAI = ({ prediction, explainability }) => {
     : '—';
 
   return (
-    <div className="flex flex-col gap-0 rounded-xl overflow-hidden"
-      style={{ background: '#161b22', border: '1px solid #21262d' }}>
+    <div className="flex flex-col gap-0 rounded-2xl overflow-hidden"
+      style={{ background: '#f9fbfd', border: '1px solid #dfeaf1', boxShadow: '0 10px 24px rgba(18, 42, 60, 0.04)' }}>
 
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3"
-        style={{ borderBottom: '1px solid #21262d' }}>
+        style={{ borderBottom: '1px solid #eaf1f5', background: '#f8fbfd' }}>
         <div className="flex items-center gap-2">
-          <BrainCircuit size={14} style={{ color: '#a371f7' }} />
-          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#8b949e' }}>
+          <BrainCircuit size={14} style={{ color: '#0c7da3' }} />
+          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#49657a' }}>
             Explainable AI (XAI)
           </span>
         </div>
         <div className="flex items-center gap-2">
           {hasXAI && (
             <span className="text-[10px] font-semibold px-2 py-0.5 rounded"
-              style={{ background: 'rgba(163,113,247,0.12)', color: '#a371f7' }}>
+              style={{ background: 'rgba(12,125,163,0.10)', color: '#0c7da3' }}>
               GradientSHAP
             </span>
           )}
           {xaiTime && (
-            <span className="text-[10px]" style={{ color: '#484f58' }}>{xaiTime}s</span>
+            <span className="text-[10px]" style={{ color: '#5b7282' }}>{xaiTime}s</span>
           )}
         </div>
       </div>
@@ -147,9 +147,9 @@ const ExplainableAI = ({ prediction, explainability }) => {
                 <span key={lead}
                   className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg font-mono"
                   style={{
-                    background: i === 0 ? 'rgba(248,81,73,0.12)' : 'rgba(47,129,247,0.08)',
-                    border:     `1px solid ${i === 0 ? 'rgba(248,81,73,0.25)' : 'rgba(47,129,247,0.15)'}`,
-                    color:      i === 0 ? '#f85149' : '#2f81f7',
+                    background: i === 0 ? 'rgba(226,92,92,0.10)' : 'rgba(12,125,163,0.08)',
+                    border:     `1px solid ${i === 0 ? 'rgba(226,92,92,0.18)' : 'rgba(12,125,163,0.10)'}`,
+                    color:      i === 0 ? '#d94d4d' : '#0c7da3',
                   }}>
                   <Radio size={8} /> {lead}
                 </span>
@@ -157,7 +157,7 @@ const ExplainableAI = ({ prediction, explainability }) => {
             </div>
             {region && (
               <span className="text-[10px] font-mono px-2 py-1 rounded-lg"
-                style={{ background: 'rgba(227,179,65,0.1)', border: '1px solid rgba(227,179,65,0.2)', color: '#e3b341' }}>
+                style={{ background: 'rgba(217,155,45,0.12)', border: '1px solid rgba(217,155,45,0.18)', color: '#b97a08' }}>
                 Focus: {regionLabel}
               </span>
             )}
@@ -165,7 +165,7 @@ const ExplainableAI = ({ prediction, explainability }) => {
         )}
 
         {/* Tab selector */}
-        <div className="flex gap-1 p-1 rounded-lg" style={{ background: '#0d1117' }}>
+        <div className="xai-tabs flex gap-1 p-1 rounded-lg" style={{ background: '#edf5f8' }}>
           {TABS.map(({ key, label, icon: Icon }) => (
             <TabBtn key={key} active={tab === key} onClick={() => setTab(key)}>
               <Icon size={11} />{label}
@@ -176,18 +176,18 @@ const ExplainableAI = ({ prediction, explainability }) => {
         {/* ── HEATMAP TAB ── */}
         {tab === 'heatmap' && (
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: '#484f58' }}>
+            <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: '#5b7282' }}>
               {heatmapBase64 ? `Model Focus — Lead ${heatmapLead || ''}` : 'Model Focus — Grad-CAM'}
             </p>
 
             {heatmapBase64 ? (
               /* Real patient-specific ECG heatmap from backend */
-              <div className="rounded-xl overflow-hidden" style={{ border: '1px solid #21262d' }}>
+              <div className="rounded-xl overflow-hidden" style={{ border: '1px solid #dfeaf1' }}>
                 <img
                   src={heatmapBase64}
                   alt={`ECG Heatmap – Lead ${heatmapLead}`}
                   className="w-full"
-                  style={{ display: 'block', maxHeight: 220, objectFit: 'contain', background: '#0d1117' }}
+                    style={{ display: 'block', maxHeight: 220, objectFit: 'contain', background: '#f6fafb' }}
                 />
               </div>
             ) : (
@@ -195,7 +195,7 @@ const ExplainableAI = ({ prediction, explainability }) => {
               <div>
                 <div className="flex gap-3 items-stretch">
                   <div className="flex-1 rounded-xl overflow-hidden relative"
-                    style={{ height: 110, background: '#0d1117', border: '1px solid #21262d' }}>
+                    style={{ height: 110, background: '#f5fafb', border: '1px solid #dfeaf1' }}>
                     <div className="absolute inset-0 opacity-40"
                       style={{
                         background: hasData
@@ -209,11 +209,11 @@ const ExplainableAI = ({ prediction, explainability }) => {
                     </svg>
                     {!hasData && (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <p className="text-xs" style={{ color: '#30363d' }}>Upload ECG to generate heatmap</p>
+                        <p className="text-xs" style={{ color: '#5b7282' }}>Upload ECG to generate heatmap</p>
                       </div>
                     )}
                   </div>
-                  <div className="flex flex-col justify-between text-[9px] font-semibold w-12" style={{ color: '#484f58' }}>
+                  <div className="flex flex-col justify-between text-[9px] font-semibold w-12" style={{ color: '#5b7282' }}>
                     <div className="flex items-start gap-1">
                       <div className="w-2 h-10 rounded shrink-0"
                         style={{ background: 'linear-gradient(180deg, #f85149, #e3b341, #3fb950, #2f81f7)' }} />
@@ -232,7 +232,7 @@ const ExplainableAI = ({ prediction, explainability }) => {
         {/* ── KEY PEAKS TAB ── */}
         {tab === 'peaks' && (
           <div className="space-y-3">
-            <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#484f58' }}>
+            <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#5b7282' }}>
               {detectedFeatures.length > 0 ? 'Detected ECG Findings' : 'Key Waveform Peaks'}
             </p>
 
@@ -241,12 +241,12 @@ const ExplainableAI = ({ prediction, explainability }) => {
               <div className="space-y-2">
                 {detectedFeatures.map((f, i) => (
                   <div key={i} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg"
-                    style={{ background: '#0d1117', border: '1px solid #21262d' }}>
+                    style={{ background: '#f8fbfd', border: '1px solid #dfeaf1' }}>
                     <div className="w-5 h-5 rounded flex items-center justify-center shrink-0"
                       style={{ background: `${PEAK_COLORS[i % PEAK_COLORS.length]}18` }}>
                       <CheckCircle2 size={11} style={{ color: PEAK_COLORS[i % PEAK_COLORS.length] }} />
                     </div>
-                    <span className="text-xs font-semibold" style={{ color: '#e6edf3' }}>{f}</span>
+                    <span className="text-xs font-semibold" style={{ color: '#17354b' }}>{f}</span>
                   </div>
                 ))}
               </div>
@@ -263,7 +263,7 @@ const ExplainableAI = ({ prediction, explainability }) => {
                     <span style={{ color: '#8b949e' }}>{name}</span>
                     <span className="font-mono font-bold" style={{ color }}>{score}%</span>
                   </div>
-                  <div className="h-1 rounded-full" style={{ background: '#21262d' }}>
+                  <div className="h-1 rounded-full" style={{ background: '#eaf1f5' }}>
                     <div className="h-full rounded-full transition-all duration-700"
                       style={{ width: `${score}%`, background: color }} />
                   </div>
@@ -276,7 +276,7 @@ const ExplainableAI = ({ prediction, explainability }) => {
         {/* ── WAVE ANALYSIS TAB ── */}
         {tab === 'wave' && (
           <div className="space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: '#484f58' }}>
+            <p className="text-[10px] font-bold uppercase tracking-wider mb-2" style={{ color: '#5b7282' }}>
               Measured Intervals
             </p>
             {hasXAI ? (
@@ -298,21 +298,21 @@ const ExplainableAI = ({ prediction, explainability }) => {
         )}
 
         {/* ── Clinical interpretation ── */}
-        <div className="p-3 rounded-lg" style={{ background: '#0d1117', border: '1px solid #21262d' }}>
-          <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: '#484f58' }}>
+        <div className="p-3 rounded-lg" style={{ background: '#f8fbfd', border: '1px solid #dfeaf1' }}>
+          <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: '#5b7282' }}>
             Clinical Interpretation
           </p>
           {clinicalText ? (
             <div className="flex gap-2 items-start">
-              <CheckCircle2 size={13} style={{ color: '#3fb950', flexShrink: 0, marginTop: 2 }} />
-              <p className="text-xs leading-relaxed" style={{ color: '#8b949e' }}>{clinicalText}</p>
+              <CheckCircle2 size={13} style={{ color: '#1db47a', flexShrink: 0, marginTop: 2 }} />
+              <p className="text-xs leading-relaxed" style={{ color: '#49657a' }}>{clinicalText}</p>
             </div>
           ) : hasData ? (
-            <p className="text-xs" style={{ color: '#484f58' }}>
+            <p className="text-xs" style={{ color: '#49657a' }}>
               XAI analysis will appear here after processing.
             </p>
           ) : (
-            <p className="text-xs" style={{ color: '#30363d' }}>Run an analysis to see model interpretation.</p>
+            <p className="text-xs" style={{ color: '#5b7282' }}>Run an analysis to see model interpretation.</p>
           )}
         </div>
 

@@ -35,17 +35,17 @@ const PredictionResult = ({ prediction }) => {
     <div className="flex flex-col gap-4">
 
       {/* ── Main result banner ── */}
-      <div className="rounded-xl p-4"
-        style={{ background: noData ? '#161b22' : cfg.bg, border: `1px solid ${noData ? '#21262d' : cfg.border}` }}>
+      <div className="rounded-2xl p-4"
+        style={{ background: noData ? '#f8fbfd' : cfg.bg, border: `1px solid ${noData ? '#dfeaf1' : cfg.border}`, boxShadow: '0 10px 24px rgba(18, 42, 60, 0.04)' }}>
         {noData ? (
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-              style={{ background: '#21262d' }}>
-              <BrainCircuit size={18} style={{ color: '#484f58' }} />
+              style={{ background: '#edf5f8' }}>
+              <BrainCircuit size={18} style={{ color: '#5b7282' }} />
             </div>
             <div>
-              <p className="text-sm font-bold" style={{ color: '#484f58' }}>Awaiting Analysis</p>
-              <p className="text-xs" style={{ color: '#30363d' }}>Upload an ECG to get a prediction</p>
+              <p className="text-sm font-bold" style={{ color: '#49657a' }}>Awaiting Analysis</p>
+              <p className="text-xs" style={{ color: '#5b7282' }}>Upload an ECG to get a prediction</p>
             </div>
           </div>
         ) : (
@@ -55,17 +55,17 @@ const PredictionResult = ({ prediction }) => {
               <Icon size={20} style={{ color: cfg.accent }} />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded"
                   style={{ background: `${cfg.accent}20`, color: cfg.accent, letterSpacing: '0.08em' }}>
                   {cfg.label}
                 </span>
               </div>
-              <h2 className="text-sm font-bold leading-tight" style={{ color: '#e6edf3' }}>
+              <h2 className="text-[15px] font-bold leading-tight" style={{ color: '#17354b' }}>
                 {prediction.disease}
               </h2>
               {prediction.description && (
-                <p className="text-xs mt-1 leading-relaxed" style={{ color: '#8b949e' }}>
+                <p className="text-xs mt-1 leading-relaxed" style={{ color: '#49657a' }}>
                   {prediction.description}
                 </p>
               )}
@@ -75,20 +75,20 @@ const PredictionResult = ({ prediction }) => {
       </div>
 
       {/* ── Confidence + Probabilities ── */}
-      <div className="rounded-xl p-4" style={{ background: '#161b22', border: '1px solid #21262d' }}>
+      <div className="rounded-2xl p-4" style={{ background: '#f9fbfd', border: '1px solid #dfeaf1', boxShadow: '0 10px 24px rgba(18, 42, 60, 0.04)' }}>
 
         {/* Confidence */}
         <div className="mb-4">
           <div className="flex items-end justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#8b949e' }}>
+            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#5b7282' }}>
               Confidence Score
             </span>
-            <span className="text-2xl font-black font-mono"
-              style={{ color: noData ? '#30363d' : conf >= 80 ? '#3fb950' : conf >= 60 ? '#e3b341' : '#f85149' }}>
+            <span className="text-[30px] font-black font-mono leading-none"
+              style={{ color: noData ? '#5b7282' : conf >= 80 ? '#1db47a' : conf >= 60 ? '#d99b2d' : '#e25c5c' }}>
               {noData ? '—' : `${conf}%`}
             </span>
           </div>
-          <div className="h-1.5 w-full rounded-full overflow-hidden" style={{ background: '#21262d' }}>
+          <div className="h-1.5 w-full rounded-full overflow-hidden" style={{ background: '#eaf1f5' }}>
             <div className="h-full rounded-full transition-all duration-700"
               style={{
                 width: noData ? '0%' : `${Math.min(conf, 100)}%`,
@@ -98,21 +98,21 @@ const PredictionResult = ({ prediction }) => {
                   : 'linear-gradient(90deg,#f85149,#ff7b72)',
               }} />
           </div>
-          <p className="text-[10px] mt-1.5" style={{ color: '#484f58' }}>
+          <p className="text-[10px] mt-1.5" style={{ color: '#5b7282' }}>
             {noData ? 'Run an analysis to see confidence'
               : `${prediction.modelName ?? 'CNN+BiLSTM'} v${prediction.modelVersion ?? '1.0'}${prediction.processingTime ? ` · ${prediction.processingTime}s` : ''}`}
           </p>
         </div>
 
-        <div className="h-px my-4" style={{ background: '#21262d' }} />
+        <div className="h-px my-4" style={{ background: '#eaf1f5' }} />
 
         {/* Probabilities */}
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#8b949e', display: 'block', marginBottom: 12 }}>
+          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#5b7282', display: 'block', marginBottom: 12 }}>
             Class Probabilities
           </span>
           {noData ? (
-            <p className="text-xs text-center py-3" style={{ color: '#30363d' }}>No data yet</p>
+            <p className="text-xs text-center py-3" style={{ color: '#5b7282' }}>No data yet</p>
           ) : (
             <div className="space-y-3">
               {probs.map(([label, pct], i) => {
@@ -122,15 +122,15 @@ const PredictionResult = ({ prediction }) => {
                   <div key={label}>
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs truncate max-w-[170px]"
-                        style={{ color: isTop ? '#e6edf3' : '#8b949e', fontWeight: isTop ? 700 : 400 }}>
+                        style={{ color: isTop ? '#17354b' : '#49657a', fontWeight: isTop ? 700 : 400 }}>
                         {isTop && <span style={{ color: barColor }}>▸ </span>}{label}
                       </span>
                       <span className="text-xs font-bold font-mono ml-2 shrink-0"
-                        style={{ color: isTop ? '#e6edf3' : '#484f58' }}>
+                        style={{ color: isTop ? '#17354b' : '#5b7282' }}>
                         {pct}%
                       </span>
                     </div>
-                    <div className="h-1 rounded-full overflow-hidden" style={{ background: '#21262d' }}>
+                    <div className="h-1 rounded-full overflow-hidden" style={{ background: '#eaf1f5' }}>
                       <div className="h-full rounded-full transition-all duration-700"
                         style={{ width: `${Math.max(pct, 0.2)}%`, background: barColor }} />
                     </div>
@@ -143,8 +143,8 @@ const PredictionResult = ({ prediction }) => {
 
         {/* Raw debug */}
         {prediction?.rawOutput && (
-          <div className="mt-4 pt-3" style={{ borderTop: '1px solid #21262d' }}>
-            <p className="text-[10px] font-mono break-all" style={{ color: '#30363d' }}>
+          <div className="mt-4 pt-3" style={{ borderTop: '1px solid #eaf1f5' }}>
+            <p className="text-[10px] font-mono break-all" style={{ color: '#5b7282' }}>
               raw: [{prediction.rawOutput.map(v => v.toFixed(4)).join(', ')}]
             </p>
           </div>

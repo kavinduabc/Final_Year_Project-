@@ -21,27 +21,27 @@ const RecordInfo = ({ ecgRecord }) => {
   return (
     <div className="flex flex-col gap-3">
       {/* Info Card */}
-      <div className="rounded-xl overflow-hidden" style={{ background: '#161b22', border: '1px solid #21262d' }}>
-        <div className="flex items-center gap-2 px-4 py-3" style={{ borderBottom: '1px solid #21262d' }}>
-          <Server size={13} style={{ color: '#8b949e' }} />
-          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#8b949e' }}>Record Information</span>
+      <div className="rounded-2xl overflow-hidden" style={{ background: '#ffffff', border: '1px solid #dfeaf1', boxShadow: '0 12px 30px rgba(30, 72, 95, 0.04)' }}>
+        <div className="flex items-center gap-2 px-4 py-3" style={{ borderBottom: '1px solid #dfeaf1', background: '#f8fbfd' }}>
+          <Server size={13} style={{ color: '#0c7da3' }} />
+          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: '#49657a' }}>Record Information</span>
         </div>
         <div className="p-4">
           {noData ? (
             <div className="flex flex-col items-center gap-2 py-4 text-center">
               <FileQuestion size={22} style={{ color: '#30363d' }} />
-              <p className="text-sm" style={{ color: '#484f58' }}>No record uploaded yet</p>
+              <p className="text-sm" style={{ color: '#5b7282' }}>No record uploaded yet</p>
             </div>
           ) : (
             <div className="space-y-3">
               {rows(ecgRecord).map(({ label, value, mono, status }) => (
                 <div key={label} className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: '#8b949e' }}>{label}</span>
+                  <span className="text-xs" style={{ color: '#49657a' }}>{label}</span>
                   <span
                     className={mono ? 'font-mono' : ''}
                     style={{
                       fontSize: 12, fontWeight: 600,
-                      color: status ? statusColor(value) : '#e6edf3',
+                      color: status ? statusColor(value) : '#17354b',
                     }}>
                     {value || '—'}
                   </span>
@@ -55,11 +55,11 @@ const RecordInfo = ({ ecgRecord }) => {
       {/* Loaded badge */}
       {ecgRecord && (
         <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl"
-          style={{ background: 'rgba(63,185,80,0.07)', border: '1px solid rgba(63,185,80,0.2)' }}>
-          <CheckCircle size={15} style={{ color: '#3fb950', flexShrink: 0 }} />
+          style={{ background: 'rgba(29,180,122,0.08)', border: '1px solid rgba(29,180,122,0.2)' }}>
+          <CheckCircle size={15} style={{ color: '#1db47a', flexShrink: 0 }} />
           <div>
-            <p className="text-xs font-bold" style={{ color: '#3fb950' }}>Signal Ready</p>
-            <p className="text-[10px]" style={{ color: '#484f58' }}>ECG record is ready for analysis</p>
+            <p className="text-xs font-bold" style={{ color: '#1db47a' }}>Signal Ready</p>
+            <p className="text-[10px]" style={{ color: '#49657a' }}>ECG record is ready for analysis</p>
           </div>
         </div>
       )}

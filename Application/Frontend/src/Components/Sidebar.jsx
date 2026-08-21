@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard, Upload, Users, Clock,
   BrainCircuit, FileText, Settings, HelpCircle,
-  Activity, Cpu
+  Activity, Cpu, HeartPulse
 } from "lucide-react";
 
 const navItems = [
@@ -19,7 +19,7 @@ const navItems = [
 
 const sections = { main: "Navigation", tools: "Analytics", system: "System" };
 
-const Sidebar = () => {
+const Sidebar = ({ onNavigate }) => {
   const location = useLocation();
   const grouped = Object.entries(sections).map(([key, label]) => ({
     label,
@@ -27,52 +27,53 @@ const Sidebar = () => {
   }));
 
   return (
-    <div className="h-screen w-64 flex flex-col"
-      style={{ background: '#0d1117', borderRight: '1px solid #21262d' }}>
+    <div className="h-screen w-[10.75rem] flex flex-col"
+      style={{ background: 'linear-gradient(180deg, #0d1b2a 0%, #12263d 100%)', borderRight: '1px solid rgba(148, 163, 184, 0.18)' }}>
 
       {/* Logo */}
-      <div className="px-5 py-5 flex items-center gap-3"
-        style={{ borderBottom: '1px solid #21262d' }}>
-        <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0"
+      <div className="px-3 py-4 flex items-center gap-2"
+        style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.14)' }}>
+        <div className="w-8 h-8 rounded-xl flex items-center justify-center text-lg shrink-0"
           style={{
-            background: 'linear-gradient(135deg, #1f6feb, #a371f7)',
-            boxShadow: '0 0 16px rgba(47,129,247,0.35)'
+            background: 'linear-gradient(135deg, #1da1f2, #2b6ef6)',
+            boxShadow: '0 10px 22px rgba(47, 129, 247, 0.45)'
           }}>
-          <Activity size={18} className="text-white" />
+          <HeartPulse size={18} className="text-white" />
         </div>
         <div>
-          <h1 className="text-[15px] font-bold text-white leading-tight tracking-tight">AI-ECG</h1>
-          <p className="text-[11px] font-medium" style={{ color: '#8b949e' }}>Smart Cardiac Analysis</p>
+          <h1 className="text-[13px] font-bold text-white leading-tight tracking-tight">MediPulse</h1>
+          <p className="text-[8px] font-medium whitespace-nowrap" style={{ color: '#9cb7cf' }}>Smart Cardiac Analysis</p>
         </div>
       </div>
 
       {/* Navigation */}
-      <div className="flex-1 px-3 py-4 overflow-y-auto space-y-5">
+      <div className="flex-1 px-2 py-4 overflow-y-auto space-y-5">
         {grouped.map(({ label, items }) => (
           <div key={label}>
-            <p className="text-[10px] font-bold uppercase tracking-widest px-2 mb-2"
-              style={{ color: '#484f58' }}>
+            <p className="text-[9px] font-bold uppercase tracking-widest px-2 mb-2"
+              style={{ color: '#7b96b1' }}>
               {label}
             </p>
             <div className="space-y-0.5">
               {items.map(({ icon: Icon, text, to }) => {
                 const active = location.pathname === to && text === "Dashboard";
                 return (
-                  <Link key={text} to={to}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all group"
+                  <Link key={text} to={to} onClick={onNavigate}
+                    className="relative flex items-center gap-2 px-2 py-2 rounded-lg transition-all group"
                     style={{
-                      background: active ? 'rgba(47,129,247,0.15)' : 'transparent',
-                      color: active ? '#2f81f7' : '#8b949e',
+                      background: active ? 'linear-gradient(90deg, rgba(47,129,247,0.24), rgba(47,129,247,0.12))' : 'transparent',
+                      color: active ? '#edf6ff' : '#c7d9ec',
+                      border: active ? '1px solid rgba(103, 180, 255, 0.25)' : '1px solid transparent',
                     }}
-                    onMouseEnter={e => { if (!active) e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; e.currentTarget.style.color = '#e6edf3'; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = active ? 'rgba(47,129,247,0.15)' : 'transparent'; e.currentTarget.style.color = active ? '#2f81f7' : '#8b949e'; }}
+                    onMouseEnter={e => { if (!active) e.currentTarget.style.background = 'rgba(148, 163, 184, 0.08)'; e.currentTarget.style.color = '#edf6ff'; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = active ? 'linear-gradient(90deg, rgba(47,129,247,0.24), rgba(47,129,247,0.12))' : 'transparent'; e.currentTarget.style.color = active ? '#edf6ff' : '#c7d9ec'; }}
                   >
                     {active && (
-                      <div className="absolute left-0 w-0.5 h-6 rounded-r-full"
-                        style={{ background: '#2f81f7' }} />
+                      <div className="absolute inset-y-1 left-1 w-1 rounded-full"
+                        style={{ background: '#63b3ff' }} />
                     )}
-                    <Icon size={16} style={{ color: active ? '#2f81f7' : 'currentColor' }} />
-                    <span className="text-sm font-medium">{text}</span>
+                    <Icon size={16} style={{ color: active ? '#63b3ff' : '#d7e8f7' }} />
+                    <span className="text-[11px] font-medium whitespace-nowrap">{text}</span>
                   </Link>
                 );
               })}
@@ -82,15 +83,15 @@ const Sidebar = () => {
       </div>
 
       {/* Model status */}
-      <div className="px-4 py-4 mx-3 mb-3 rounded-xl"
-        style={{ background: '#161b22', border: '1px solid #21262d' }}>
+      <div className="px-2.5 py-3 mx-2 mb-3 rounded-xl"
+        style={{ background: 'rgba(14, 54, 79, 0.8)', border: '1px solid rgba(99, 179, 255, 0.18)' }}>
         <div className="flex items-center gap-2 mb-1">
-          <Cpu size={13} style={{ color: '#3fb950' }} />
-          <span className="text-[11px] font-semibold" style={{ color: '#3fb950' }}>CNN+BiLSTM Online</span>
+          <Cpu size={13} style={{ color: '#71f0b8' }} />
+          <span className="text-[9px] font-semibold whitespace-nowrap" style={{ color: '#71f0b8' }}>AI Service Online</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#3fb950' }} />
-          <span className="text-[10px]" style={{ color: '#484f58' }}>All systems operational</span>
+          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#71f0b8' }} />
+          <span className="text-[8px] whitespace-nowrap" style={{ color: '#c7d9ec' }}>All systems operational</span>
         </div>
       </div>
     </div>

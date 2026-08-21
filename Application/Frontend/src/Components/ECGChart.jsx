@@ -10,21 +10,21 @@ const LEAD_ORDER    = ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5'
 const GAIN_OPTIONS  = ['5 mm/mV','10 mm/mV','20 mm/mV'];
 const SPEED_OPTIONS = ['12.5 mm/s','25 mm/s','50 mm/s'];
 
-/* ── ECG paper grid (dark-themed pink tint) ─────────────────────── */
-const ECGGrid = ({ width, height, opacity = 0.14 }) => {
+/* ── ECG paper grid (clinical navy / cyan) ─────────────────────── */
+const ECGGrid = ({ width, height, opacity = 0.16 }) => {
   const small = 20, big = 100;
   const lines = [];
   for (let x = 0; x <= width; x += small) {
     const isBig = x % big === 0;
     lines.push(<line key={`v${x}`} x1={x} y1={0} x2={x} y2={height}
-      stroke="#f85149" strokeWidth={isBig ? 0.8 : 0.25}
-      strokeOpacity={isBig ? opacity * 2.5 : opacity} />);
+      stroke="#5bc0d8" strokeWidth={isBig ? 0.9 : 0.22}
+      strokeOpacity={isBig ? opacity * 2.2 : opacity} />);
   }
   for (let y = 0; y <= height; y += small) {
     const isBig = y % big === 0;
     lines.push(<line key={`h${y}`} x1={0} y1={y} x2={width} y2={y}
-      stroke="#f85149" strokeWidth={isBig ? 0.8 : 0.25}
-      strokeOpacity={isBig ? opacity * 2.5 : opacity} />);
+      stroke="#5bc0d8" strokeWidth={isBig ? 0.9 : 0.22}
+      strokeOpacity={isBig ? opacity * 2.2 : opacity} />);
   }
   return <>{lines}</>;
 };
@@ -138,9 +138,9 @@ const ECGChart = ({ ecgRecord }) => {
     <button onClick={onClick} title={title}
       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
       style={{
-        background: active ? 'rgba(47,129,247,0.15)' : '#0d1117',
-        color: active ? '#2f81f7' : '#8b949e',
-        border: `1px solid ${active ? 'rgba(47,129,247,0.3)' : '#21262d'}`,
+        background: active ? 'rgba(79, 196, 255, 0.14)' : 'rgba(12, 25, 35, 0.54)',
+        color: active ? '#dff7ff' : '#b7d2ec',
+        border: `1px solid ${active ? 'rgba(99, 179, 255, 0.28)' : 'rgba(148, 163, 184, 0.16)'}`,
       }}>
       {children}
     </button>
@@ -150,19 +150,19 @@ const ECGChart = ({ ecgRecord }) => {
     <div style={fullscreen ? { position: 'fixed', inset: 0, zIndex: 50, background: '#0d1117', display: 'flex', flexDirection: 'column', padding: 16, overflow: 'auto' } : {}}>
 
       {/* Section header */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="ecg-chart-header flex items-center justify-between mb-3">
         <div className="flex items-center gap-2.5">
-          <Radio size={14} style={{ color: '#f85149' }} />
-          <span className="text-sm font-bold" style={{ color: '#e6edf3' }}>ECG Visualization</span>
+          <Radio size={14} style={{ color: '#66d9ff' }} />
+          <span className="text-sm font-bold" style={{ color: '#17354b' }}>12-Lead ECG Signal</span>
           {hasData && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold"
-              style={{ background: 'rgba(63,185,80,0.1)', border: '1px solid rgba(63,185,80,0.25)', color: '#3fb950' }}>
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#3fb950' }} />
+              style={{ background: 'rgba(29,180,122,0.1)', border: '1px solid rgba(29,180,122,0.22)', color: '#1db47a' }}>
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#1db47a' }} />
               {signalData.recordName || ecgRecord?.recordName}
             </span>
           )}
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="ecg-view-toggle flex items-center gap-1.5">
           <BtnOutline active={viewMode === 'twelve'} onClick={() => setViewMode('twelve')}>
             <Layers size={12} /> 12-Lead
           </BtnOutline>
@@ -173,12 +173,12 @@ const ECGChart = ({ ecgRecord }) => {
       </div>
 
       {/* Card */}
-      <div className={`rounded-xl overflow-hidden ${fullscreen ? 'flex-1 flex flex-col' : ''}`}
-        style={{ background: '#161b22', border: '1px solid #21262d' }}>
+      <div className={`rounded-2xl overflow-hidden ${fullscreen ? 'flex-1 flex flex-col' : ''}`}
+        style={{ background: 'linear-gradient(180deg, #051b2d 0%, #0b2c46 100%)', border: '1px solid rgba(103, 180, 255, 0.18)', boxShadow: '0 18px 35px rgba(11, 44, 70, 0.28)' }}>
 
         {/* Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5"
-          style={{ borderBottom: '1px solid #21262d', background: '#0d1117' }}>
+        <div className="ecg-controls flex flex-wrap items-center justify-between gap-3 px-4 py-2.5"
+          style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.12)', background: 'rgba(7, 28, 43, 0.78)' }}>
 
           {viewMode === 'single' && (
             <div className="flex flex-wrap items-center gap-3">
@@ -190,7 +190,7 @@ const ECGChart = ({ ecgRecord }) => {
                 <label key={label} className="flex items-center gap-1.5">
                   <span className="text-xs font-semibold" style={{ color: '#484f58' }}>{label}:</span>
                   <select value={val} onChange={e => set(e.target.value)}
-                    style={{ background: '#161b22', border: '1px solid #30363d', borderRadius: 6, padding: '4px 8px', fontSize: 12, color: '#e6edf3', outline: 'none', cursor: 'pointer' }}>
+                    style={{ background: 'rgba(12, 25, 35, 0.7)', border: '1px solid rgba(148, 163, 184, 0.18)', borderRadius: 6, padding: '4px 8px', fontSize: 12, color: '#dff7ff', outline: 'none', cursor: 'pointer' }}>
                     {opts.map(o => <option key={o}>{o}</option>)}
                   </select>
                 </label>
@@ -220,15 +220,15 @@ const ECGChart = ({ ecgRecord }) => {
             <button onClick={() => setShowGrid(g => !g)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
               style={{
-                background: showGrid ? 'rgba(63,185,80,0.1)' : '#0d1117',
-                color: showGrid ? '#3fb950' : '#484f58',
-                border: `1px solid ${showGrid ? 'rgba(63,185,80,0.25)' : '#21262d'}`,
+                background: showGrid ? 'rgba(79, 196, 255, 0.14)' : 'rgba(12, 25, 35, 0.54)',
+                color: showGrid ? '#dff7ff' : '#b7d2ec',
+                border: `1px solid ${showGrid ? 'rgba(99, 179, 255, 0.28)' : 'rgba(148, 163, 184, 0.16)'}`,
               }}>
               <Grid3X3 size={12} /> Grid
             </button>
             <button onClick={() => setFullscreen(f => !f)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
-              style={{ background: '#0d1117', border: '1px solid #21262d', color: '#8b949e' }}>
+              style={{ background: 'rgba(12, 25, 35, 0.54)', border: '1px solid rgba(148, 163, 184, 0.16)', color: '#b7d2ec' }}>
               {fullscreen ? <Minimize size={12} /> : <Maximize size={12} />}
               {fullscreen ? 'Exit' : 'Full Screen'}
             </button>

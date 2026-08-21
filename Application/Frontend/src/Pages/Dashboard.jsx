@@ -11,20 +11,21 @@ import ExplainableAI from '../Components/ExplainableAI';
 import BottomBar from '../Components/BottomBar';
 
 const SectionLabel = ({ children }) => (
-  <p className="text-[10px] font-bold uppercase tracking-widest mb-2.5"
-    style={{ color: '#484f58' }}>
+  <p className="text-[10px] font-bold uppercase tracking-[0.20em] mb-2.5"
+    style={{ color: '#647c8d', letterSpacing: '0.18em' }}>
     {children}
   </p>
 );
 
 const Card = ({ children, className = '' }) => (
-  <div className={`rounded-xl p-4 ${className}`}
-    style={{ background: '#161b22', border: '1px solid #21262d' }}>
+  <div className={`rounded-2xl p-4 ${className}`}
+    style={{ background: '#f7fbfe', border: '1px solid #dfeaf1', boxShadow: '0 10px 24px rgba(18, 42, 60, 0.05)' }}>
     {children}
   </div>
 );
 
 const Dashboard = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [ecgRecord, setEcgRecord]             = useState(null);
   const [prediction, setPrediction]           = useState(null);
@@ -38,25 +39,26 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="flex min-h-screen" style={{ background: '#0d1117', fontFamily: 'Inter, sans-serif' }}>
+    <div className="app-shell flex min-h-screen" style={{ background: '#eef3f6', fontFamily: 'Inter, sans-serif' }}>
 
       {/* Sidebar */}
-      <div className="hidden lg:block w-64 shrink-0">
-        <Sidebar />
+      <div className={`sidebar-shell ${sidebarOpen ? 'is-open' : ''}`}>
+        <Sidebar onNavigate={() => setSidebarOpen(false)} />
       </div>
+      {sidebarOpen && <button aria-label="Close navigation" className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />}
 
       <main className="flex-1 flex flex-col min-w-0">
-        <Navbar />
+        <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
-        <div className="flex-1 p-5 md:p-6 overflow-y-auto">
-          <div className="max-w-[1800px] mx-auto space-y-5">
+        <div className="dashboard-content flex-1 p-3 md:p-4 overflow-y-auto">
+          <div className="max-w-[1480px] mx-auto space-y-3">
 
             {/* ── Row 1: Upload panel | Patient details ──────────── */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
 
               {/* Left column: Upload + Record Info */}
-              <div className="lg:col-span-3 space-y-4">
-                <SectionLabel>Upload & Configure</SectionLabel>
+              <div className="xl:col-span-3 space-y-3">
+                <SectionLabel>Clinical Intake</SectionLabel>
                 <Card>
                   <UploadSection onUploadSuccess={handleUploadSuccess} />
                 </Card>
@@ -64,22 +66,22 @@ const Dashboard = () => {
               </div>
 
               {/* Right column: Patient + AI Results */}
-              <div className="lg:col-span-9 space-y-5">
+              <div className="xl:col-span-9 space-y-3">
 
                 {/* Patient details strip */}
                 <div>
-                  <SectionLabel>Patient Information</SectionLabel>
+                  <SectionLabel>Patient Overview</SectionLabel>
                   <PatientDetails patient={selectedPatient} ecgRecord={ecgRecord} />
                 </div>
 
                 {/* AI Prediction + XAI side-by-side */}
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                   <div>
-                    <SectionLabel>AI Prediction Result</SectionLabel>
+                    <SectionLabel>Diagnostic Summary</SectionLabel>
                     <PredictionResult prediction={prediction} />
                   </div>
                   <div>
-                    <SectionLabel>Explainable AI</SectionLabel>
+                    <SectionLabel>Clinical Interpretation</SectionLabel>
                     <ExplainableAI prediction={prediction} explainability={explainability} />
                   </div>
                 </div>
@@ -87,19 +89,16 @@ const Dashboard = () => {
               </div>
             </div>
 
-            {/* ── Row 2: ECG Visualization (full width) ─────────── */}
-            <div>
-              <SectionLabel>12-Lead ECG Signal</SectionLabel>
-              <div className="rounded-xl" style={{ background: '#161b22', border: '1px solid #21262d' }}>
-                <div className="p-4">
+            {/* ── Row 2: Monitor + measurements ─────────────────── */}
+            <div className="grid grid-cols-1 xl:grid-cols-9 gap-4 items-start">
+              <div className="xl:col-span-7 rounded-2xl" style={{ background: '#ffffff', border: '1px solid #dfeaf1', boxShadow: '0 10px 24px rgba(18, 42, 60, 0.06)' }}>
+                <div className="p-3">
                   <ECGChart ecgRecord={ecgRecord} />
                 </div>
               </div>
-            </div>
-
-            {/* ── Row 3: ECG Measurements ───────────────────────── */}
-            <div>
-              <ECGMeasurements />
+              <div className="xl:col-span-2">
+                <ECGMeasurements />
+              </div>
             </div>
 
             {/* ── Bottom bar ────────────────────────────────────── */}
