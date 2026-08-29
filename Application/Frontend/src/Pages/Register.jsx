@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  Activity, Eye, EyeOff, UserPlus, Stethoscope,
-  User, Lock, IdCard, Briefcase, Building2, CheckCircle2
+  Eye, EyeOff, UserPlus, Stethoscope,
+  User, Lock, IdCard, Building2, CheckCircle2
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import api from '../api/axios';
 
 const DESIGNATIONS = [

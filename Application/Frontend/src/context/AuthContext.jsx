@@ -1,27 +1,24 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useState } from 'react';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  // On mount, restore auth from localStorage
-  useEffect(() => {
+  const [auth] = useState(() => {
     const savedToken = localStorage.getItem('ecg_token');
     const savedUser = localStorage.getItem('ecg_user');
     if (savedToken && savedUser) {
       try {
-        setToken(savedToken);
-        setUser(JSON.parse(savedUser));
+        return { token: savedToken, user: JSON.parse(savedUser) };
       } catch {
         localStorage.removeItem('ecg_token');
         localStorage.removeItem('ecg_user');
       }
     }
-    setLoading(false);
-  }, []);
+    return { token: null, user: null };
+  });
+  const [user, setUser] = useState(auth.user);
+  const [token, setToken] = useState(auth.token);
+  const loading = false;
 
   const login = (tokenValue, userData) => {
     localStorage.setItem('ecg_token', tokenValue);
@@ -42,12 +39,6 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');
-  return ctx;
 }
 
 export default AuthContext;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Maximize, Minimize, Grid3X3, Activity, Layers, ChevronLeft,
   ChevronRight, Loader2, AlertCircle, ZoomIn, ZoomOut, Radio
@@ -9,6 +9,18 @@ import api from '../api/axios';
 const LEAD_ORDER    = ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
 const GAIN_OPTIONS  = ['5 mm/mV','10 mm/mV','20 mm/mV'];
 const SPEED_OPTIONS = ['12.5 mm/s','25 mm/s','50 mm/s'];
+
+const BtnOutline = ({ children, active, onClick, title }) => (
+  <button onClick={onClick} title={title}
+    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+    style={{
+      background: active ? 'rgba(79, 196, 255, 0.14)' : 'rgba(12, 25, 35, 0.54)',
+      color: active ? '#dff7ff' : '#b7d2ec',
+      border: `1px solid ${active ? 'rgba(99, 179, 255, 0.28)' : 'rgba(148, 163, 184, 0.16)'}`,
+    }}>
+    {children}
+  </button>
+);
 
 /* ── ECG paper grid (clinical navy / cyan) ─────────────────────── */
 const ECGGrid = ({ width, height, opacity = 0.16 }) => {
@@ -67,7 +79,10 @@ const ECGChart = ({ ecgRecord }) => {
 
   /* Fetch signal */
   useEffect(() => {
-    if (!ecgRecord?._id) { setSignalData(null); return; }
+    if (!ecgRecord?._id) {
+      queueMicrotask(() => setSignalData(null));
+      return;
+    }
     let cancelled = false;
     (async () => {
       setLoading(true); setError('');
@@ -101,6 +116,7 @@ const ECGChart = ({ ecgRecord }) => {
   const dragging    = useRef(null);
   const dragStartX  = useRef(0);
   const dragStartV  = useRef([0, 0]);
+  const onUpRef     = useRef(null);
 
   const onMove = useCallback(e => {
     if (!scrubberRef.current || !dragging.current) return;
@@ -115,8 +131,11 @@ const ECGChart = ({ ecgRecord }) => {
   const onUp = useCallback(() => {
     dragging.current = null;
     window.removeEventListener('mousemove', onMove);
-    window.removeEventListener('mouseup', onUp);
+    window.removeEventListener('mouseup', onUpRef.current);
   }, [onMove]);
+  useEffect(() => {
+    onUpRef.current = onUp;
+  }, [onUp]);
 
   const onDown = (e, handle) => {
     e.preventDefault();
@@ -132,19 +151,6 @@ const ECGChart = ({ ecgRecord }) => {
 
   const hasData = !!signalData;
   const leads   = hasData ? (signalData.leadNames || LEAD_ORDER) : LEAD_ORDER;
-
-  /* ── Shared styles ─────────────────────────────────────────────── */
-  const BtnOutline = ({ children, active, onClick, title }) => (
-    <button onClick={onClick} title={title}
-      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
-      style={{
-        background: active ? 'rgba(79, 196, 255, 0.14)' : 'rgba(12, 25, 35, 0.54)',
-        color: active ? '#dff7ff' : '#b7d2ec',
-        border: `1px solid ${active ? 'rgba(99, 179, 255, 0.28)' : 'rgba(148, 163, 184, 0.16)'}`,
-      }}>
-      {children}
-    </button>
-  );
 
   return (
     <div style={fullscreen ? { position: 'fixed', inset: 0, zIndex: 50, background: '#0d1117', display: 'flex', flexDirection: 'column', padding: 16, overflow: 'auto' } : {}}>
