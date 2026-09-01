@@ -1,70 +1,57 @@
-import { ShieldCheck, AlertTriangle, Zap, Heart, GitBranch, BrainCircuit, TrendingUp } from 'lucide-react';
+import { ShieldCheck, Heart, Zap, GitBranch, BrainCircuit, TrendingUp, AlertTriangle } from 'lucide-react';
 
-/* ── Per-class configuration ── */
+/* Matches image: "AI Prediction Result" panel */
+
 const CLASS_CFG = {
   'Normal ECG (NORM)': {
     icon: ShieldCheck,
-    accent: '#00D084',
-    label: 'NORMAL',
-    bannerBg: 'linear-gradient(135deg, rgba(0,208,132,0.10), rgba(32,201,151,0.06))',
-    bannerBorder: 'rgba(0,208,132,0.25)',
-    badgeBg: 'rgba(0,208,132,0.12)',
-    badgeColor: '#00A86B',
-    badgeBorder: 'rgba(0,208,132,0.28)',
-    iconBg: 'rgba(0,208,132,0.14)',
-    barGradient: 'linear-gradient(90deg, #00D084, #20C997)',
-    barGlow: 'rgba(0,208,132,0.40)',
+    accent: '#10b981', bg: '#ecfdf5', border: '#a7f3d0',
+    textColor: '#065f46', label: 'NORMAL',
+    badgeBg: '#d1fae5', badgeText: '#065f46',
+    bar: 'linear-gradient(90deg,#10b981,#34d399)',
+    healthLabel: 'Healthy',
+    healthBg: '#d1fae5', healthColor: '#065f46',
   },
   'Myocardial Infarction (MI)': {
     icon: Heart,
-    accent: '#FF4D4F',
-    label: 'CRITICAL',
-    bannerBg: 'linear-gradient(135deg, rgba(255,77,79,0.10), rgba(255,107,107,0.06))',
-    bannerBorder: 'rgba(255,77,79,0.28)',
-    badgeBg: 'rgba(255,77,79,0.12)',
-    badgeColor: '#FF4D4F',
-    badgeBorder: 'rgba(255,77,79,0.30)',
-    iconBg: 'rgba(255,77,79,0.14)',
-    barGradient: 'linear-gradient(90deg, #FF4D4F, #FF6B6B)',
-    barGlow: 'rgba(255,77,79,0.40)',
+    accent: '#ef4444', bg: '#fef2f2', border: '#fecaca',
+    textColor: '#991b1b', label: 'CRITICAL',
+    badgeBg: '#fee2e2', badgeText: '#991b1b',
+    bar: 'linear-gradient(90deg,#ef4444,#f87171)',
+    healthLabel: 'Critical',
+    healthBg: '#fee2e2', healthColor: '#991b1b',
   },
   'ST/T-wave Change (STTC)': {
     icon: Zap,
-    accent: '#FF9F43',
-    label: 'ABNORMAL',
-    bannerBg: 'linear-gradient(135deg, rgba(255,159,67,0.10), rgba(255,159,67,0.05))',
-    bannerBorder: 'rgba(255,159,67,0.28)',
-    badgeBg: 'rgba(255,159,67,0.12)',
-    badgeColor: '#E08700',
-    badgeBorder: 'rgba(255,159,67,0.30)',
-    iconBg: 'rgba(255,159,67,0.14)',
-    barGradient: 'linear-gradient(90deg, #FF9F43, #FFBE76)',
-    barGlow: 'rgba(255,159,67,0.40)',
+    accent: '#f59e0b', bg: '#fffbeb', border: '#fde68a',
+    textColor: '#78350f', label: 'ABNORMAL',
+    badgeBg: '#fef3c7', badgeText: '#92400e',
+    bar: 'linear-gradient(90deg,#f59e0b,#fbbf24)',
+    healthLabel: 'Abnormal',
+    healthBg: '#fef3c7', healthColor: '#92400e',
   },
   'Conduction Disturbance (CD)': {
     icon: GitBranch,
-    accent: '#7C5CFC',
-    label: 'ABNORMAL',
-    bannerBg: 'linear-gradient(135deg, rgba(124,92,252,0.10), rgba(124,92,252,0.05))',
-    bannerBorder: 'rgba(124,92,252,0.28)',
-    badgeBg: 'rgba(124,92,252,0.12)',
-    badgeColor: '#7C5CFC',
-    badgeBorder: 'rgba(124,92,252,0.30)',
-    iconBg: 'rgba(124,92,252,0.14)',
-    barGradient: 'linear-gradient(90deg, #7C5CFC, #A48AFB)',
-    barGlow: 'rgba(124,92,252,0.40)',
+    accent: '#8b5cf6', bg: '#faf5ff', border: '#ddd6fe',
+    textColor: '#581c87', label: 'ABNORMAL',
+    badgeBg: '#f3e8ff', badgeText: '#6b21a8',
+    bar: 'linear-gradient(90deg,#8b5cf6,#a78bfa)',
+    healthLabel: 'Abnormal',
+    healthBg: '#f3e8ff', healthColor: '#6b21a8',
   },
 };
 
 const FALLBACK = {
-  icon: AlertTriangle, accent: '#FF9F43', label: 'UNKNOWN',
-  bannerBg: 'rgba(255,159,67,0.08)', bannerBorder: 'rgba(255,159,67,0.22)',
-  badgeBg: 'rgba(255,159,67,0.12)', badgeColor: '#E08700', badgeBorder: 'rgba(255,159,67,0.28)',
-  iconBg: 'rgba(255,159,67,0.14)',
-  barGradient: 'linear-gradient(90deg, #FF9F43, #FFBE76)', barGlow: 'rgba(255,159,67,0.35)',
+  icon: AlertTriangle,
+  accent: '#f59e0b', bg: '#fffbeb', border: '#fde68a',
+  textColor: '#78350f', label: 'UNKNOWN',
+  badgeBg: '#fef3c7', badgeText: '#92400e',
+  bar: 'linear-gradient(90deg,#f59e0b,#fbbf24)',
+  healthLabel: 'Unknown',
+  healthBg: '#fef3c7', healthColor: '#92400e',
 };
 
-const BAR_PALETTE = ['#00D084', '#FF4D4F', '#FF9F43', '#7C5CFC', '#16C7D9'];
+const PROB_COLORS = ['#10b981','#ef4444','#f59e0b','#8b5cf6','#3b82f6'];
 
 const PredictionResult = ({ prediction }) => {
   const noData = !prediction;
@@ -74,183 +61,106 @@ const PredictionResult = ({ prediction }) => {
   const Icon   = cfg?.icon ?? BrainCircuit;
 
   return (
-    <div className="lc overflow-hidden flex flex-col">
-
-      {/* ── Section header ── */}
-      <div className="lc-header">
-        <div
-          className="w-6 h-6 rounded-lg flex items-center justify-center"
-          style={{ background: 'rgba(18,100,232,0.10)' }}
-        >
-          <TrendingUp size={13} style={{ color: '#1264E8' }} />
+    <div className="card">
+      <div className="card-header">
+        <div className="w-6 h-6 rounded-md bg-blue-50 flex items-center justify-center">
+          <TrendingUp size={13} className="text-blue-600" />
         </div>
-        <span className="section-label">Diagnostic Summary</span>
+        <span className="card-title">AI Prediction Result</span>
       </div>
 
-      {/* ── Result banner ── */}
+      {/* Result block */}
       <div
-        className="p-4"
+        className="mx-3 mt-3 mb-2 rounded-xl p-4 flex items-start gap-3"
         style={{
-          background: noData ? 'transparent' : cfg.bannerBg,
-          borderBottom: `1px solid ${noData ? '#EEF3F9' : cfg.bannerBorder}`,
+          background: noData ? '#f8fafc' : cfg.bg,
+          border:     `1px solid ${noData ? '#e2e8f0' : cfg.border}`,
         }}
       >
         {noData ? (
-          <div className="flex items-center gap-3 py-1">
-            <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center"
-              style={{ background: '#EEF3F9' }}
-            >
-              <BrainCircuit size={22} style={{ color: '#98A8BA' }} />
+          <>
+            <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+              <BrainCircuit size={20} className="text-slate-400" />
             </div>
             <div>
-              <p className="text-sm font-bold" style={{ color: '#63748A' }}>Awaiting Analysis</p>
-              <p className="text-xs mt-0.5" style={{ color: '#98A8BA' }}>Upload an ECG to get a prediction</p>
+              <p className="text-[13px] font-semibold text-slate-800">Awaiting Analysis</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">Upload an ECG to get a prediction</p>
             </div>
-          </div>
+          </>
         ) : (
-          <div className="flex items-start gap-4">
-            {/* Diagnosis icon */}
+          <>
             <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 animate-float"
-              style={{
-                background: cfg.iconBg,
-                border: `1.5px solid ${cfg.accent}35`,
-                boxShadow: `0 6px 18px ${cfg.accent}28`,
-              }}
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border-2"
+              style={{ background: cfg.bg, borderColor: cfg.accent }}
             >
-              <Icon size={27} style={{ color: cfg.accent }} />
+              <Icon size={20} style={{ color: cfg.accent }} />
             </div>
-
             <div className="min-w-0 flex-1">
-              {/* Status badge */}
-              <span
-                className="inline-block text-[11px] font-black px-3 py-1 rounded-lg tracking-wide mb-2"
-                style={{
-                  background: cfg.badgeBg,
-                  color: cfg.badgeColor,
-                  border: `1px solid ${cfg.badgeBorder}`,
-                }}
-              >
-                {cfg.label}
-              </span>
-
-              {/* Diagnosis name */}
-              <h2 className="text-[16px] font-extrabold leading-tight" style={{ color: '#10233F' }}>
+              <p className="text-[15px] font-bold leading-tight" style={{ color: cfg.textColor }}>
                 {prediction.disease}
-              </h2>
-
-              {/* Description */}
-              {prediction.description && (
-                <p className="text-xs mt-1.5 leading-relaxed" style={{ color: '#63748A' }}>
-                  {prediction.description}
-                </p>
-              )}
+              </p>
+              <p className="text-[11px] text-slate-500 mt-0.5">{prediction.description || 'No abnormality detected'}</p>
+              <span
+                className="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold px-2 py-0.5 rounded-full"
+                style={{ background: cfg.healthBg, color: cfg.healthColor }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full" style={{ background: cfg.healthColor }} />
+                {cfg.healthLabel}
+              </span>
             </div>
-          </div>
+          </>
         )}
       </div>
 
-      {/* ── Confidence + Probabilities ── */}
-      <div className="p-4 flex flex-col gap-4 flex-1">
-
-        {/* Confidence score */}
+      <div className="px-3 pb-3 flex flex-col gap-3">
+        {/* Confidence */}
         <div>
-          <div className="flex items-end justify-between mb-2">
-            <div>
-              <span
-                className="text-[10px] font-bold uppercase tracking-wider block mb-1"
-                style={{ color: '#63748A' }}
-              >
-                Confidence Score
-              </span>
-              <p className="text-[10px]" style={{ color: '#98A8BA' }}>
-                {noData
-                  ? 'Run an analysis to see confidence'
-                  : `${prediction.modelName ?? 'CNN+Mish+BiLSTM'} v${prediction.modelVersion ?? '1.0'}${prediction.processingTime ? ` · ${prediction.processingTime}s` : ''}`
-                }
-              </p>
-            </div>
-            <span
-              className="text-[40px] font-black font-mono leading-none"
-              style={{ color: noData ? '#C8D9EE' : cfg?.accent ?? '#FF9F43' }}
-            >
-              {noData ? '—' : `${conf}%`}
-            </span>
-          </div>
-
-          {/* Progress bar */}
-          <div
-            className="h-2.5 w-full rounded-full overflow-hidden"
-            style={{ background: '#EEF3F9' }}
-          >
+          <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1">Confidence Score</p>
+          <p className="text-3xl font-black font-mono" style={{ color: noData ? '#cbd5e1' : cfg?.accent }}>
+            {noData ? '—' : `${conf}%`}
+          </p>
+          <div className="h-2 rounded-full bg-slate-200 overflow-hidden mt-1.5">
             <div
               className="h-full rounded-full transition-all duration-700"
-              style={{
-                width: noData ? '0%' : `${Math.min(conf, 100)}%`,
-                background: noData ? '#DCE7F2' : (cfg?.barGradient ?? 'linear-gradient(90deg,#FF9F43,#FFD93D)'),
-                boxShadow: noData ? 'none' : `0 2px 8px ${cfg?.barGlow ?? 'transparent'}`,
-              }}
+              style={{ width: noData ? '0%' : `${Math.min(conf,100)}%`, background: noData ? '#cbd5e1' : cfg?.bar }}
             />
           </div>
+          <p className="text-[10px] text-slate-400 mt-1">
+            Model: {prediction?.modelName || 'CNN + BiLSTM'}
+          </p>
         </div>
 
-        {/* Divider */}
-        <div style={{ height: 1, background: '#EEF3F9' }} />
+        <div className="h-px bg-slate-100" />
 
-        {/* Class probabilities */}
+        {/* Probabilities */}
         <div>
-          <span
-            className="text-[10px] font-bold uppercase tracking-wider block mb-3"
-            style={{ color: '#63748A' }}
-          >
-            Class Probabilities
-          </span>
-
+          <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-2">
+            Prediction Probabilities
+          </p>
           {noData ? (
-            <p className="text-xs text-center py-4" style={{ color: '#98A8BA' }}>
-              No data yet
-            </p>
+            <p className="text-[11px] text-center text-slate-400 py-2">No data yet</p>
           ) : (
-            <div className="flex flex-col gap-3">
-              {probs.map(([label, pct], i) => {
-                const isTop = label === prediction.disease;
-                const barColor = isTop
-                  ? (cfg?.accent ?? BAR_PALETTE[i])
-                  : BAR_PALETTE[i % BAR_PALETTE.length];
+            <div className="flex flex-col gap-2">
+              {probs.map(([lbl, pct], i) => {
+                const isTop   = lbl === prediction.disease;
+                const barClr  = isTop ? cfg?.accent : PROB_COLORS[i % PROB_COLORS.length];
                 return (
-                  <div key={label}>
-                    <div className="flex items-center justify-between mb-1.5">
+                  <div key={lbl}>
+                    <div className="flex items-center justify-between mb-1">
                       <span
-                        className="text-xs truncate max-w-[200px]"
-                        style={{
-                          color: isTop ? '#10233F' : '#63748A',
-                          fontWeight: isTop ? 700 : 500,
-                        }}
+                        className="text-[12px] truncate max-w-[170px]"
+                        style={{ color: isTop ? cfg?.textColor : '#64748b', fontWeight: isTop ? 700 : 500 }}
                       >
-                        {isTop && (
-                          <span style={{ color: barColor, marginRight: 4 }}>▸</span>
-                        )}
-                        {label}
+                        {lbl}
                       </span>
-                      <span
-                        className="text-xs font-black font-mono ml-2 shrink-0"
-                        style={{ color: isTop ? barColor : '#98A8BA' }}
-                      >
+                      <span className="text-[12px] font-bold font-mono ml-2 shrink-0" style={{ color: barClr }}>
                         {pct}%
                       </span>
                     </div>
-                    <div
-                      className="h-1.5 rounded-full overflow-hidden"
-                      style={{ background: '#EEF3F9' }}
-                    >
+                    <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-700"
-                        style={{
-                          width: `${Math.max(pct, 0.2)}%`,
-                          background: barColor,
-                          boxShadow: isTop ? `0 0 8px ${barColor}55` : 'none',
-                        }}
+                        style={{ width: `${Math.max(pct, 0.5)}%`, background: barClr }}
                       />
                     </div>
                   </div>
@@ -259,15 +169,6 @@ const PredictionResult = ({ prediction }) => {
             </div>
           )}
         </div>
-
-        {/* Raw debug (kept as-is) */}
-        {prediction?.rawOutput && (
-          <div className="pt-3" style={{ borderTop: '1px solid #EEF3F9' }}>
-            <p className="text-[10px] font-mono break-all" style={{ color: '#98A8BA' }}>
-              raw: [{prediction.rawOutput.map(v => v.toFixed(4)).join(', ')}]
-            </p>
-          </div>
-        )}
       </div>
     </div>
   );

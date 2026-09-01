@@ -1,21 +1,21 @@
 import { useState } from 'react';
-import Sidebar from '../Components/Sidebar';
-import Navbar from '../Components/Navbar';
-import UploadSection from '../Components/UploadSection';
-import RecordInfo from '../Components/RecordInfo';
-import PatientDetails from '../Components/PatientDetails';
-import ECGChart from '../Components/ECGChart';
+import Sidebar         from '../Components/Sidebar';
+import Navbar          from '../Components/Navbar';
+import UploadSection   from '../Components/UploadSection';
+import RecordInfo      from '../Components/RecordInfo';
+import PatientDetails  from '../Components/PatientDetails';
+import ECGChart        from '../Components/ECGChart';
 import ECGMeasurements from '../Components/ECGMeasurements';
 import PredictionResult from '../Components/PredictionResult';
-import ExplainableAI from '../Components/ExplainableAI';
-import BottomBar from '../Components/BottomBar';
+import ExplainableAI   from '../Components/ExplainableAI';
+import BottomBar       from '../Components/BottomBar';
 
 const Dashboard = () => {
-  const [sidebarOpen, setSidebarOpen]     = useState(false);
-  const [selectedPatient, setSelectedPatient] = useState(null);
-  const [ecgRecord, setEcgRecord]         = useState(null);
-  const [prediction, setPrediction]       = useState(null);
-  const [explainability, setExplainability] = useState(null);
+  const [sidebarOpen, setSidebarOpen]           = useState(false);
+  const [selectedPatient, setSelectedPatient]   = useState(null);
+  const [ecgRecord, setEcgRecord]               = useState(null);
+  const [prediction, setPrediction]             = useState(null);
+  const [explainability, setExplainability]     = useState(null);
 
   const handleUploadSuccess = ({ patient, ecgRecord, prediction, explainability }) => {
     setSelectedPatient(patient);
@@ -25,12 +25,10 @@ const Dashboard = () => {
   };
 
   return (
-    <div
-      className="app-shell flex min-h-screen"
-      style={{ background: '#F4F8FC', fontFamily: 'Inter, sans-serif' }}
-    >
+    <div className="app-shell" style={{ fontFamily: 'Inter, sans-serif' }}>
+
       {/* ── Sidebar ── */}
-      <div className={`sidebar-shell ${sidebarOpen ? 'is-open' : ''}`}>
+      <div className={`sidebar-shell${sidebarOpen ? ' is-open' : ''}`}>
         <Sidebar onNavigate={() => setSidebarOpen(false)} />
       </div>
       {sidebarOpen && (
@@ -41,66 +39,57 @@ const Dashboard = () => {
         />
       )}
 
-      {/* ── Main content ── */}
-      <main className="flex-1 flex flex-col min-w-0">
+      {/* ── Main ── */}
+      <div className="main-area">
         <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
-        <div className="dashboard-content flex-1 overflow-y-auto p-4">
-          <div className="dashboard-container max-w-[1600px] mx-auto flex flex-col gap-4">
+        {/* ── Three-column dashboard grid ── */}
+        <div className="dashboard-body">
 
-            {/* ══ CLINICAL WORKSPACE: three aligned rails ══ */}
-            <div className="dashboard-grid items-start">
-              <aside className="dashboard-left-rail flex flex-col gap-3" aria-label="ECG intake">
-                <section id="upload" aria-labelledby="upload-heading" className="dashboard-section scroll-mt-20">
-                  <h2 id="upload-heading" className="sr-only">Upload ECG</h2>
-                  <UploadSection onUploadSuccess={handleUploadSuccess} />
-                </section>
-                <section id="history" aria-labelledby="history-heading" className="dashboard-section scroll-mt-20">
-                  <h2 id="history-heading" className="sr-only">ECG record history</h2>
-                  <RecordInfo ecgRecord={ecgRecord} />
-                </section>
-              </aside>
-
-              <section className="dashboard-center-rail flex flex-col gap-3" aria-label="ECG review">
-                <section id="overview" aria-labelledby="patient-overview-heading" className="dashboard-section scroll-mt-20">
-                  <h1 id="patient-overview-heading" className="sr-only">Patient overview</h1>
-                  <div id="patients"><PatientDetails patient={selectedPatient} ecgRecord={ecgRecord} /></div>
-                </section>
-                <section aria-labelledby="ecg-visualization-heading" className="dashboard-section">
-                  <h2 id="ecg-visualization-heading" className="sr-only">ECG visualization</h2>
-                  <ECGChart ecgRecord={ecgRecord} />
-                </section>
-                <section aria-labelledby="measurements-heading" className="dashboard-section">
-                  <h2 id="measurements-heading" className="sr-only">ECG measurements</h2>
-                  <ECGMeasurements />
-                </section>
-              </section>
-
-              <aside className="dashboard-right-rail flex flex-col gap-3" aria-label="AI interpretation">
-                <section id="analysis" aria-labelledby="analysis-heading" className="dashboard-section scroll-mt-20">
-                  <h2 id="analysis-heading" className="sr-only">AI analysis</h2>
-                  <PredictionResult prediction={prediction} />
-                </section>
-                <section aria-labelledby="xai-heading" className="dashboard-section">
-                  <h2 id="xai-heading" className="sr-only">Explainable AI</h2>
-                  <ExplainableAI prediction={prediction} explainability={explainability} />
-                </section>
-              </aside>
-            </div>
-
-            {/* ══ ROW 4: Bottom Summary Bar ══ */}
-            <section id="report" aria-labelledby="report-heading" className="dashboard-section scroll-mt-20">
-              <h2 id="report-heading" className="sr-only">Analysis report</h2>
-              <BottomBar
-                patient={selectedPatient}
-                ecgRecord={ecgRecord}
-                prediction={prediction}
-              />
+          {/* ══ LEFT COLUMN ══ */}
+          <div className="col-left">
+            <section aria-label="Upload ECG">
+              <UploadSection onUploadSuccess={handleUploadSuccess} />
             </section>
-
+            <section aria-label="Record information">
+              <RecordInfo ecgRecord={ecgRecord} />
+            </section>
           </div>
+
+          {/* ══ CENTER COLUMN ══ */}
+          <div className="col-center">
+            <section id="patients" aria-label="Patient details">
+              <PatientDetails patient={selectedPatient} ecgRecord={ecgRecord} />
+            </section>
+            <section aria-label="ECG visualization">
+              <ECGChart ecgRecord={ecgRecord} />
+            </section>
+            <section aria-label="ECG measurements">
+              <ECGMeasurements />
+            </section>
+          </div>
+
+          {/* ══ RIGHT COLUMN ══ */}
+          <div className="col-right">
+            <section id="analysis" aria-label="AI prediction">
+              <PredictionResult prediction={prediction} />
+            </section>
+            <section aria-label="Explainable AI">
+              <ExplainableAI prediction={prediction} explainability={explainability} />
+            </section>
+          </div>
+
+          {/* ══ BOTTOM DISCLAIMER BAR ══ */}
+          <div className="col-full" id="report">
+            <BottomBar
+              patient={selectedPatient}
+              ecgRecord={ecgRecord}
+              prediction={prediction}
+            />
+          </div>
+
         </div>
-      </main>
+      </div>
     </div>
   );
 };

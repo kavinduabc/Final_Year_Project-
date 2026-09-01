@@ -1,4 +1,4 @@
-import { Bell, ChevronDown, LogOut, Menu } from "lucide-react";
+import { Bell, LogOut, Menu, Moon } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
 import { useNavigate } from 'react-router-dom';
 
@@ -9,57 +9,25 @@ const Navbar = ({ onMenuClick }) => {
   const handleLogout = () => { logout(); navigate('/login', { replace: true }); };
   const initials = user?.name
     ? user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
-    : 'DR';
+    : 'DS';
 
   return (
-    <div
-      className="app-navbar sticky top-0 z-20 flex items-center justify-between"
-      style={{
-        background: '#FFFFFF',
-        borderBottom: '1px solid #DCE7F2',
-        padding: '0 24px',
-        height: '60px',
-        minHeight: '60px',
-        boxShadow: '0 1px 4px rgba(16,35,63,0.06)',
-      }}
-    >
+    <div className="app-navbar justify-between">
       {/* Left */}
       <div className="flex items-center gap-3 min-w-0">
-        {/* Mobile hamburger */}
         <button
           type="button"
           aria-label="Open navigation"
           className="mobile-menu-button"
           onClick={onMenuClick}
-          style={{ color: '#63748A' }}
         >
-          <Menu size={18} />
+          <Menu size={17} />
         </button>
-
         <div className="min-w-0">
-          <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
-            <h2
-              className="text-[15px] font-bold tracking-tight truncate"
-              style={{ color: '#10233F' }}
-            >
-              ECG Analysis Dashboard
-            </h2>
-            {/* LIVE badge */}
-            <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full badge-live"
-              style={{ whiteSpace: 'nowrap' }}
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full animate-pulse-dot"
-                style={{ background: '#00D084' }}
-              />
-              LIVE
-            </span>
-          </div>
-          <p
-            className="navbar-subtitle text-[11px] mt-0.5 truncate"
-            style={{ color: '#63748A' }}
-          >
+          <h1 className="text-[15px] font-bold text-slate-900 leading-tight truncate">
+            ECG Analysis Dashboard
+          </h1>
+          <p className="text-[11px] text-slate-500 truncate navbar-sub">
             AI Powered ECG Interpretation using CNN + BiLSTM
           </p>
         </div>
@@ -67,67 +35,39 @@ const Navbar = ({ onMenuClick }) => {
 
       {/* Right */}
       <div className="flex items-center gap-2 shrink-0">
+        {/* Dark mode toggle (visual only) */}
+        <button
+          aria-label="Toggle theme"
+          className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 border border-slate-200 transition-colors"
+        >
+          <Moon size={15} />
+        </button>
 
         {/* Notification bell */}
         <button
-          className="relative w-9 h-9 flex items-center justify-center rounded-lg transition-all"
-          style={{
-            background: '#F4F8FC',
-            border: '1px solid #DCE7F2',
-            color: '#63748A',
-          }}
-          onMouseEnter={e => {
-            e.currentTarget.style.background = 'rgba(18,100,232,0.07)';
-            e.currentTarget.style.borderColor = 'rgba(18,100,232,0.25)';
-            e.currentTarget.style.color = '#1264E8';
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = '#F4F8FC';
-            e.currentTarget.style.borderColor = '#DCE7F2';
-            e.currentTarget.style.color = '#63748A';
-          }}
+          aria-label="Notifications"
+          className="relative w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 border border-slate-200 transition-colors"
         >
-          <Bell size={16} />
+          <Bell size={15} />
+          <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 border-2 border-white" />
           <span
-            className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full"
-            style={{ background: '#FF4D4F', border: '1.5px solid #ffffff' }}
-          />
+            className="absolute -top-0.5 -right-0.5 text-[9px] font-bold text-white bg-red-500 rounded-full px-1 leading-4"
+            style={{ minWidth: 14, textAlign: 'center' }}
+          >3</span>
         </button>
 
-        {/* User pill */}
-        <div
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl cursor-pointer transition-all"
-          style={{
-            background: '#F4F8FC',
-            border: '1px solid #DCE7F2',
-          }}
-          onMouseEnter={e => {
-            e.currentTarget.style.background = 'rgba(18,100,232,0.06)';
-            e.currentTarget.style.borderColor = 'rgba(18,100,232,0.22)';
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = '#F4F8FC';
-            e.currentTarget.style.borderColor = '#DCE7F2';
-          }}
-        >
+        {/* User */}
+        <div className="flex items-center gap-2 pl-2 border-l border-slate-200 ml-1">
           <div
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-white shrink-0"
-            style={{
-              background: 'linear-gradient(135deg, #1264E8, #16C7D9)',
-              boxShadow: '0 3px 10px rgba(18,100,232,0.25)',
-            }}
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0"
+            style={{ background: 'linear-gradient(135deg,#2563eb,#7c3aed)' }}
           >
             {initials}
           </div>
-          <div className="hidden sm:block">
-            <p className="text-[13px] font-semibold leading-tight" style={{ color: '#10233F' }}>
-              {user?.name || 'Doctor'}
-            </p>
-            <p className="text-[10px]" style={{ color: '#63748A' }}>
-              {user?.designation || 'Cardiologist'}
-            </p>
+          <div className="hidden sm:block leading-tight">
+            <p className="text-[13px] font-semibold text-slate-900">{user?.name || 'Dr. Smith'}</p>
+            <p className="text-[10px] text-slate-500">{user?.designation || 'Cardiologist'}</p>
           </div>
-          <ChevronDown size={13} style={{ color: '#98A8BA' }} />
         </div>
 
         {/* Logout */}
@@ -135,24 +75,9 @@ const Navbar = ({ onMenuClick }) => {
           id="logout-btn"
           onClick={handleLogout}
           title="Logout"
-          className="w-9 h-9 flex items-center justify-center rounded-lg transition-all"
-          style={{
-            background: '#F4F8FC',
-            border: '1px solid #DCE7F2',
-            color: '#63748A',
-          }}
-          onMouseEnter={e => {
-            e.currentTarget.style.background = 'rgba(255,77,79,0.07)';
-            e.currentTarget.style.borderColor = 'rgba(255,77,79,0.25)';
-            e.currentTarget.style.color = '#FF4D4F';
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = '#F4F8FC';
-            e.currentTarget.style.borderColor = '#DCE7F2';
-            e.currentTarget.style.color = '#63748A';
-          }}
+          className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 border border-slate-200 transition-colors ml-1"
         >
-          <LogOut size={16} />
+          <LogOut size={14} />
         </button>
       </div>
     </div>

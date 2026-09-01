@@ -1,93 +1,62 @@
-import { User, IdCard, Activity, CalendarDays, Weight, Stethoscope, Users } from 'lucide-react';
+import { User, IdCard, Activity, CalendarDays, Weight, Stethoscope, Hash } from 'lucide-react';
 
+/* Matches the image: 6 inline "pill" detail cards in a single row */
 const PatientDetails = ({ patient, ecgRecord }) => {
-  const noData = !patient;
+  const empty = !patient;
 
-  const formatDate = dateStr => {
-    if (!dateStr) return '—';
-    return new Date(dateStr).toLocaleDateString('en-GB', {
-      day: '2-digit', month: 'short', year: 'numeric',
-    });
+  const formatDate = d => {
+    if (!d) return '—';
+    return new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   };
 
-  const details = [
-    { icon: IdCard,       label: 'Patient ID', value: patient?.patientID,                              accent: '#1264E8',   bg: 'rgba(18,100,232,0.09)' },
-    { icon: User,         label: 'Name',        value: patient?.name,                                   accent: '#7C5CFC',   bg: 'rgba(124,92,252,0.09)' },
-    { icon: Activity,     label: 'Age',         value: patient?.age ? `${patient.age} yrs` : null,      accent: '#00D084',   bg: 'rgba(0,208,132,0.09)' },
-    { icon: Stethoscope,  label: 'Gender',      value: patient?.sex,                                    accent: '#16C7D9',   bg: 'rgba(22,199,217,0.09)' },
-    { icon: Weight,       label: 'Weight',      value: patient?.weight ? `${patient.weight} kg` : null, accent: '#FF9F43',   bg: 'rgba(255,159,67,0.09)' },
-    { icon: CalendarDays, label: 'Date',        value: formatDate(ecgRecord?.createdAt),                accent: '#1264E8',   bg: 'rgba(18,100,232,0.09)' },
+  const DETAILS = [
+    { icon: IdCard,       label: 'Patient ID', value: patient?.patientID,                               color: '#2563eb', bg: '#eff6ff' },
+    { icon: User,         label: 'Name',        value: patient?.name,                                   color: '#7c3aed', bg: '#f5f3ff' },
+    { icon: Activity,     label: 'Age',         value: patient?.age ? `${patient.age} Years` : null,    color: '#059669', bg: '#ecfdf5' },
+    { icon: Stethoscope,  label: 'Gender',      value: patient?.sex,                                    color: '#0891b2', bg: '#ecfeff' },
+    { icon: CalendarDays, label: 'Date',        value: formatDate(ecgRecord?.createdAt),                color: '#2563eb', bg: '#eff6ff' },
+    { icon: Hash,         label: 'Record ID',   value: ecgRecord?.recordName,                           color: '#dc2626', bg: '#fef2f2' },
   ];
 
   return (
-    <div className="lc overflow-hidden">
-      {/* Header */}
-      <div className="lc-header">
-        <div
-          className="w-6 h-6 rounded-lg flex items-center justify-center"
-          style={{ background: 'rgba(18,100,232,0.10)' }}
-        >
-          <Users size={13} style={{ color: '#1264E8' }} />
+    <div className="card">
+      <div className="card-header">
+        <div className="w-6 h-6 rounded-md bg-blue-50 flex items-center justify-center">
+          <User size={13} className="text-blue-600" />
         </div>
-        <span className="section-label">Patient Overview</span>
+        <span className="card-title">Patient Details</span>
       </div>
 
-      <div className="p-4">
-        {noData ? (
-          /* ── Empty state ── */
-          <div className="flex items-center gap-4 py-1">
-            <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-              style={{ background: '#EEF3F9' }}
-            >
-              <User size={18} style={{ color: '#98A8BA' }} />
+      <div className="card-body">
+        {empty ? (
+          <div className="flex items-center gap-3 py-2">
+            <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+              <User size={20} className="text-slate-400" />
             </div>
             <div>
-              <p className="text-sm font-semibold" style={{ color: '#63748A' }}>
-                No patient selected
-              </p>
-              <p className="text-xs mt-0.5" style={{ color: '#98A8BA' }}>
-                Upload an ECG to view patient details
-              </p>
+              <p className="text-[13px] font-semibold text-slate-800">No patient selected</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">Upload an ECG to view patient details</p>
             </div>
           </div>
         ) : (
-          /* ── Patient info grid ── */
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
-            {details.map(d => {
-              const Icon = d.icon;
-              return (
-                <div
-                  key={d.label}
-                  className="stat-card flex items-center gap-3 rounded-xl px-3 py-3"
-                  style={{
-                    background: '#FAFCFF',
-                    border: '1px solid #DCE7F2',
-                  }}
-                >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ background: d.bg }}
-                  >
-                    <Icon size={14} style={{ color: d.accent }} />
-                  </div>
-                  <div className="min-w-0">
-                    <p
-                      className="text-[10px] font-semibold uppercase tracking-wide"
-                      style={{ color: '#98A8BA' }}
-                    >
-                      {d.label}
-                    </p>
-                    <p
-                      className="text-[13px] font-bold truncate mt-0.5"
-                      style={{ color: '#10233F' }}
-                    >
-                      {d.value || '—'}
-                    </p>
-                  </div>
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            {DETAILS.map(({ icon: Icon, label, value, color, bg }) => (
+              <div
+                key={label}
+                className="flex flex-col gap-1 px-3 py-2 rounded-lg"
+                style={{ background: bg, border: `1px solid ${color}22` }}
+              >
+                <div className="flex items-center gap-1.5">
+                  <Icon size={12} style={{ color }} />
+                  <span className="text-[10px] font-semibold uppercase tracking-wide" style={{ color }}>
+                    {label}
+                  </span>
                 </div>
-              );
-            })}
+                <p className="text-[13px] font-semibold text-slate-900 leading-tight truncate">
+                  {value || '—'}
+                </p>
+              </div>
+            ))}
           </div>
         )}
       </div>

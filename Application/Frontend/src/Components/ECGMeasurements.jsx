@@ -1,97 +1,47 @@
-import { Activity, ChevronRight, AlertCircle, CheckCircle } from 'lucide-react';
+import { Heart, Activity, CheckCircle } from 'lucide-react';
 
+/* Matches image: inline row of 6 metric tiles with colored large values */
 const METRICS = [
-  { label: 'Heart Rate',   value: '87',  unit: 'bpm', status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'PR Interval',  value: '160', unit: 'ms',  status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'QRS Duration', value: '100', unit: 'ms',  status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'QT Interval',  value: '335', unit: 'ms',  status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'QTc (Bazett)', value: '385', unit: 'ms',  status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'RR Interval',  value: '696', unit: 'ms',  status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'P Axis',       value: '48',  unit: '°',   status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'QRS Axis',     value: '32',  unit: '°',   status: 'Normal',   accent: '#00D084', isNormal: true  },
-  { label: 'T Axis',       value: '28',  unit: '°',   status: 'Normal',   accent: '#00D084', isNormal: true  },
+  { icon: Heart,    label: 'Heart Rate',   value: '72',  unit: 'BPM', color: '#10b981', bg: '#ecfdf5', border: '#a7f3d0' },
+  { icon: Activity, label: 'PR Interval',  value: '160', unit: 'ms',  color: '#3b82f6', bg: '#eff6ff', border: '#bfdbfe' },
+  { icon: Activity, label: 'QRS Duration', value: '92',  unit: 'ms',  color: '#8b5cf6', bg: '#faf5ff', border: '#ddd6fe' },
+  { icon: Activity, label: 'QT Interval',  value: '410', unit: 'ms',  color: '#ec4899', bg: '#fdf2f8', border: '#fbcfe8' },
+  { icon: Activity, label: 'RR Interval',  value: '832', unit: 'ms',  color: '#f59e0b', bg: '#fffbeb', border: '#fde68a' },
+  { icon: Activity, label: 'QTc',          value: '445', unit: 'ms',  color: '#06b6d4', bg: '#ecfeff', border: '#a5f3fc' },
 ];
 
+const Tile = ({ icon: Icon, label, value, unit, color, bg, border }) => (
+  <div
+    className="flex flex-col items-center gap-1 py-3 px-2 rounded-xl flex-1 min-w-[80px] text-center"
+    style={{ background: bg, border: `1px solid ${border}` }}
+  >
+    <div className="flex items-center gap-1">
+      <Icon size={12} style={{ color }} />
+      <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide leading-tight">
+        {label}
+      </span>
+    </div>
+    <span className="text-2xl font-bold font-mono leading-none" style={{ color }}>{value}</span>
+    <span className="text-[10px] font-medium text-slate-400">{unit}</span>
+  </div>
+);
+
 const ECGMeasurements = () => (
-  <div className="lc overflow-hidden">
-
-    {/* Header */}
-    <div className="lc-header">
-      <div
-        className="w-6 h-6 rounded-lg flex items-center justify-center"
-        style={{ background: 'rgba(22,199,217,0.12)' }}
-      >
-        <Activity size={13} style={{ color: '#16C7D9' }} />
+  <div className="card">
+    <div className="card-header">
+      <div className="w-6 h-6 rounded-md bg-emerald-50 flex items-center justify-center">
+        <Activity size={13} className="text-emerald-600" />
       </div>
-      <span className="section-label" style={{ color: '#16C7D9' }}>ECG Measurements</span>
+      <span className="card-title">ECG Measurements</span>
+      <div className="ml-auto flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+        <CheckCircle size={11} className="text-emerald-500" />
+        All intervals within normal clinical range
+      </div>
     </div>
-
-    {/* Column headers */}
-    <div
-      className="grid grid-cols-3 px-4 py-2"
-      style={{ background: '#FAFCFF', borderBottom: '1px solid #EEF3F9' }}
-    >
-      <span className="text-[9px] font-bold uppercase tracking-wider" style={{ color: '#98A8BA' }}>Parameter</span>
-      <span className="text-[9px] font-bold uppercase tracking-wider text-center" style={{ color: '#98A8BA' }}>Value</span>
-      <span className="text-[9px] font-bold uppercase tracking-wider text-right" style={{ color: '#98A8BA' }}>Status</span>
-    </div>
-
-    {/* Rows */}
-    <div>
-      {METRICS.map(({ label, value, unit, status, accent, isNormal }, i) => (
-        <div
-          key={label}
-          className="stat-card grid grid-cols-3 items-center px-4 py-2.5"
-          style={{
-            background: i % 2 === 0 ? '#FFFFFF' : '#FAFCFF',
-            borderBottom: '1px solid #EEF3F9',
-          }}
-        >
-          {/* Parameter */}
-          <span className="text-[11.5px] font-medium" style={{ color: '#63748A' }}>{label}</span>
-
-          {/* Value */}
-          <span className="text-[12px] font-bold font-mono text-center" style={{ color: '#10233F' }}>
-            {value}
-            <span className="text-[9px] font-semibold ml-0.5" style={{ color: accent }}> {unit}</span>
-          </span>
-
-          {/* Status badge */}
-          <div className="flex justify-end">
-            <span
-              className="inline-flex items-center gap-1 text-[9px] font-bold px-2 py-1 rounded-md"
-              style={{
-                background: isNormal ? 'rgba(0,208,132,0.09)' : 'rgba(255,77,79,0.09)',
-                border: `1px solid ${isNormal ? 'rgba(0,208,132,0.22)' : 'rgba(255,77,79,0.22)'}`,
-                color: isNormal ? '#00A86B' : '#FF4D4F',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {isNormal
-                ? <CheckCircle size={8} />
-                : <AlertCircle size={8} />
-              }
-              {status}
-            </span>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    {/* Footer */}
-    <div
-      className="px-4 py-3 flex items-center justify-between"
-      style={{ background: '#FAFCFF', borderTop: '1px solid #EEF3F9' }}
-    >
-      <span className="text-[10px]" style={{ color: '#98A8BA' }}>All intervals within range</span>
-      <button
-        className="flex items-center gap-1 text-[11px] font-semibold transition-all"
-        style={{ color: '#1264E8' }}
-        onMouseEnter={e => e.currentTarget.style.color = '#7C5CFC'}
-        onMouseLeave={e => e.currentTarget.style.color = '#1264E8'}
-      >
-        View Full Report <ChevronRight size={12} />
-      </button>
+    <div className="card-body">
+      <div className="flex gap-3 flex-wrap">
+        {METRICS.map(m => <Tile key={m.label} {...m} />)}
+      </div>
     </div>
   </div>
 );
