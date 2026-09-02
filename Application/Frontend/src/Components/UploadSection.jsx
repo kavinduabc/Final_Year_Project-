@@ -16,7 +16,8 @@ const UploadSection = ({ onUploadSuccess }) => {
   const [uploading, setUploading]       = useState(false);
   const [error, setError]               = useState('');
   const [success, setSuccess]           = useState('');
-  const fileInputRef = useRef(null);
+  const heaInputRef = useRef(null);
+  const datInputRef = useRef(null);
 
   useEffect(() => {
     api.get('/api/patients')
@@ -40,7 +41,8 @@ const UploadSection = ({ onUploadSuccess }) => {
   const clearFile = t => {
     if (t === 'hea') { setHeaFile(null); }
     else             { setDatFile(null); }
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    const inputRef = t === 'hea' ? heaInputRef : datInputRef;
+    if (inputRef.current) inputRef.current.value = '';
   };
 
   const handleSubmit = async () => {
@@ -103,13 +105,24 @@ const UploadSection = ({ onUploadSuccess }) => {
             Drag &amp; drop your <strong className="text-blue-600">.hea</strong> and <strong className="text-blue-600">.dat</strong> files here
           </p>
           <p className="text-[11px] text-slate-400">or</p>
-          <input ref={fileInputRef} type="file" accept=".hea,.dat" multiple className="hidden" onChange={e => assign(Array.from(e.target.files))} />
-          <button
-            onClick={() => { fileInputRef.current?.click(); }}
-            className="flex items-center justify-center gap-2 px-8 py-2.5 w-full max-w-[200px] rounded-lg text-[13px] font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-0.5 transition-all duration-300 mx-auto"
-          >
-            <Upload size={12} /> Browse Files
-          </button>
+          <input ref={heaInputRef} type="file" accept=".hea" className="hidden" onChange={e => assign(Array.from(e.target.files))} />
+          <input ref={datInputRef} type="file" accept=".dat" className="hidden" onChange={e => assign(Array.from(e.target.files))} />
+          <div className="flex flex-wrap justify-center gap-2 w-full">
+            <button
+              type="button"
+              onClick={() => { heaInputRef.current?.click(); }}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-colors"
+            >
+              <Upload size={12} /> Choose .hea
+            </button>
+            <button
+              type="button"
+              onClick={() => { datInputRef.current?.click(); }}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-bold text-white bg-red-500 hover:bg-red-600 shadow-md shadow-red-500/20 transition-colors"
+            >
+              <Upload size={12} /> Choose .dat
+            </button>
+          </div>
         </div>
         </div>
       </div>

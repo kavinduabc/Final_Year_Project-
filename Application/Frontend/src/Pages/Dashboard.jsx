@@ -65,7 +65,7 @@ const Dashboard = () => {
               <ECGChart ecgRecord={ecgRecord} />
             </section>
             <section aria-label="ECG measurements">
-              <ECGMeasurements />
+              <ECGMeasurements measurements={explainability?.measurements} />
             </section>
           </div>
 
