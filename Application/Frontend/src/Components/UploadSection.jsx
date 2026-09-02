@@ -16,8 +16,7 @@ const UploadSection = ({ onUploadSuccess }) => {
   const [uploading, setUploading]       = useState(false);
   const [error, setError]               = useState('');
   const [success, setSuccess]           = useState('');
-  const heaInputRef = useRef(null);
-  const datInputRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     api.get('/api/patients')
@@ -41,8 +40,7 @@ const UploadSection = ({ onUploadSuccess }) => {
   const clearFile = t => {
     if (t === 'hea') { setHeaFile(null); }
     else             { setDatFile(null); }
-    const inputRef = t === 'hea' ? heaInputRef : datInputRef;
-    if (inputRef.current) inputRef.current.value = '';
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleSubmit = async () => {
@@ -72,13 +70,6 @@ const UploadSection = ({ onUploadSuccess }) => {
     } finally { setUploading(false); }
   };
 
-  // Automatically submit when both files are present
-  useEffect(() => {
-    if (heaFile && datFile && !uploading && !success) {
-      handleSubmit();
-    }
-  }, [heaFile, datFile]);
-
   return (
     <div className="flex flex-col gap-5">
       <div className="card">
@@ -105,24 +96,14 @@ const UploadSection = ({ onUploadSuccess }) => {
             Drag &amp; drop your <strong className="text-blue-600">.hea</strong> and <strong className="text-blue-600">.dat</strong> files here
           </p>
           <p className="text-[11px] text-slate-400">or</p>
-          <input ref={heaInputRef} type="file" accept=".hea" className="hidden" onChange={e => assign(Array.from(e.target.files))} />
-          <input ref={datInputRef} type="file" accept=".dat" className="hidden" onChange={e => assign(Array.from(e.target.files))} />
-          <div className="flex flex-wrap justify-center gap-2 w-full">
-            <button
-              type="button"
-              onClick={() => { heaInputRef.current?.click(); }}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-colors"
-            >
-              <Upload size={12} /> Choose .hea
-            </button>
-            <button
-              type="button"
-              onClick={() => { datInputRef.current?.click(); }}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-bold text-white bg-red-500 hover:bg-red-600 shadow-md shadow-red-500/20 transition-colors"
-            >
-              <Upload size={12} /> Choose .dat
-            </button>
-          </div>
+          <input ref={fileInputRef} type="file" accept=".hea,.dat" multiple className="hidden" onChange={e => assign(Array.from(e.target.files))} />
+          <button
+            type="button"
+            onClick={() => { fileInputRef.current?.click(); }}
+            className="flex items-center justify-center gap-2 px-8 py-2.5 w-full max-w-[200px] rounded-lg text-[13px] font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20 transition-colors mx-auto"
+          >
+            <Upload size={12} /> Browse Files
+          </button>
         </div>
         </div>
       </div>
@@ -141,6 +122,17 @@ const UploadSection = ({ onUploadSuccess }) => {
                <div className="flex items-center gap-2 text-[12px] text-blue-600 font-semibold p-2 bg-blue-50 rounded-lg">
                  <Loader2 size={14} className="animate-spin" /> Analysing…
                </div>
+            )}
+
+            {!uploading && !success && (
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={!heaFile || !datFile}
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-[13px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors"
+              >
+                <CheckCircle2 size={14} /> Analyze ECG
+              </button>
             )}
             
             {error && (
