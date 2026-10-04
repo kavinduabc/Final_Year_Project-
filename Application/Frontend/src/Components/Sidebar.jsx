@@ -10,7 +10,7 @@ const NAV = [
   { icon: Users,           label: 'Patients',       path: '#patients' },
   { icon: Clock,           label: 'History',        path: '#history'  },
   { icon: BrainCircuit,    label: 'AI Models',      path: '#analysis' },
-  { icon: FileText,        label: 'Reports',        path: '#report'   },
+  { icon: FileText,        label: 'Full Report',    path: '#report'   },
   { icon: Settings,        label: 'Settings',       path: '#settings' },
   { icon: HelpCircle,      label: 'Help & Support', path: '#help'     },
 ];
@@ -57,6 +57,7 @@ const Sidebar = ({ onNavigate }) => {
         <div className="flex flex-col gap-5">
           {NAV.map(({ icon: Icon, label, path }) => {
             const active = activeHash === path;
+
             return (
               <Link
                 key={label}

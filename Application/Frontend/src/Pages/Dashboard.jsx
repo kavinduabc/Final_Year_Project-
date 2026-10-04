@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Sidebar         from '../Components/Sidebar';
 import Navbar          from '../Components/Navbar';
 import UploadSection   from '../Components/UploadSection';
@@ -9,6 +10,7 @@ import ECGMeasurements from '../Components/ECGMeasurements';
 import PredictionResult from '../Components/PredictionResult';
 import ExplainableAI   from '../Components/ExplainableAI';
 import BottomBar       from '../Components/BottomBar';
+import FullReportModal from '../Components/FullReportModal';
 
 const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen]           = useState(false);
@@ -16,6 +18,18 @@ const Dashboard = () => {
   const [ecgRecord, setEcgRecord]               = useState(null);
   const [prediction, setPrediction]             = useState(null);
   const [explainability, setExplainability]     = useState(null);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.hash === '#report') {
+      setIsReportModalOpen(true);
+      // Remove hash so clicking it again works
+      navigate('/', { replace: true });
+    }
+  }, [location.hash, navigate]);
 
   const handleUploadSuccess = ({ patient, ecgRecord, prediction, explainability }) => {
     setSelectedPatient(patient);
@@ -80,7 +94,7 @@ const Dashboard = () => {
           </div>
 
           {/* ══ BOTTOM DISCLAIMER BAR ══ */}
-          <div className="col-full" id="report">
+          <div className="col-full" id="report-bar">
             <BottomBar
               patient={selectedPatient}
               ecgRecord={ecgRecord}
@@ -90,6 +104,16 @@ const Dashboard = () => {
 
         </div>
       </div>
+
+      {/* ── Report Modal ── */}
+      {isReportModalOpen && (
+        <FullReportModal
+          patient={selectedPatient}
+          ecgRecord={ecgRecord}
+          prediction={prediction}
+          onClose={() => setIsReportModalOpen(false)}
+        />
+      )}
     </div>
   );
 };

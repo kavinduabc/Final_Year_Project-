@@ -5,18 +5,18 @@ const BottomBar = ({ patient, ecgRecord, prediction }) => {
   const handleDownload = () => {
     if (!patient || !prediction) { alert('Please upload and analyse an ECG first.'); return; }
     const lines = [
-      '════════════════════════════════════════',
+      '----------------------------------------',
       '         AI-ECG ANALYSIS REPORT         ',
-      '════════════════════════════════════════',
+      '----------------------------------------',
       '',
-      `Patient ID   : ${patient.patientID || '—'}`,
-      `Name         : ${patient.name      || '—'}`,
-      `Age          : ${patient.age       || '—'} years`,
-      `Gender       : ${patient.sex       || '—'}`,
-      `Weight       : ${patient.weight    || '—'} kg`,
+      `Patient ID   : ${patient.patientID || '-'}`,
+      `Name         : ${patient.name      || '-'}`,
+      `Age          : ${patient.age       || '-'} years`,
+      `Gender       : ${patient.sex       || '-'}`,
+      `Weight       : ${patient.weight    || '-'} kg`,
       '',
-      `Record Name  : ${ecgRecord?.recordName   || '—'}`,
-      `Status       : ${ecgRecord?.uploadStatus || '—'}`,
+      `Record Name  : ${ecgRecord?.recordName   || '-'}`,
+      `Status       : ${ecgRecord?.uploadStatus || '-'}`,
       '',
       `Diagnosis    : ${prediction.disease}`,
       `Confidence   : ${prediction.confidence}%`,
@@ -27,7 +27,7 @@ const BottomBar = ({ patient, ecgRecord, prediction }) => {
       '',
       'DISCLAIMER: For research & education only.',
       'NOT a substitute for medical diagnosis.',
-      '════════════════════════════════════════',
+      '----------------------------------------',
       `Generated: ${new Date().toLocaleString()}`,
     ];
     const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
@@ -57,7 +57,7 @@ const BottomBar = ({ patient, ecgRecord, prediction }) => {
         className="flex items-center justify-center gap-2 px-8 py-2.5 rounded-lg text-[13px] font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-0.5 transition-all duration-300 shrink-0"
       >
         <Download size={13} />
-        Download Report (PDF)
+        Download Report (TXT)
       </button>
     </div>
   );

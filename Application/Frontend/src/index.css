@@ -259,3 +259,53 @@ html, body {
   }
   .col-left, .col-center, .col-right { grid-column: 1; }
 }
+
+/* ════════════════════════════════════════════════════════
+   PRINT STYLES
+════════════════════════════════════════════════════════ */
+
+@media print {
+  /* Hide the rest of the application */
+  #root > *:not(.report-modal-overlay),
+  .app-shell > *:not(.report-modal-overlay) {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-modal-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    background: white !important;
+    display: block !important;
+    z-index: 9999;
+  }
+
+  .report-modal-container {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .report-print-area {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  /* Force background colors to print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
