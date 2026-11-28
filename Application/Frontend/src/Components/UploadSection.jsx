@@ -51,13 +51,13 @@ const UploadSection = ({ onUploadSuccess }) => {
       const fd = new FormData();
       fd.append('heaFile', heaFile); fd.append('datFile', datFile);
       // Automatically select first patient and use file name for record name
-      const pId = selectedPatientId || (patients.length > 0 ? patients[0]._id : 'P-00001');
-      fd.append('patientId', pId); 
+      const pId = selectedPatientId || (patients.length > 0 ? patients[0]._id : 'p-101');
+      if (pId) fd.append('patientId', pId); 
       fd.append('recordName', heaFile.name.split('.')[0] || '00001_hr');
       
       const up = await api.post('/api/ecg/upload', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
       const { ecgRecord, prediction } = up.data;
-      const patient = patients.find(p => p._id === pId) || null;
+      const patient = patients.find(p => p._id === pId || p.patientID === pId) || patients[0] || null;
       let explainability = null;
       try {
         const xai = await api.post(`/api/ecg/${ecgRecord._id}/explain`);
